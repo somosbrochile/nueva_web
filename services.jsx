@@ -81,6 +81,7 @@ function useRevealOnScroll() {
         if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
       });
     }, { threshold: 0.3, rootMargin: "0px 0px -8% 0px" });
+    document.documentElement.classList.add("js-reveal");
     targets.forEach((t) => { t.classList.add("will-reveal"); io.observe(t); });
     return () => io.disconnect();
   }, []);

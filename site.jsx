@@ -235,3 +235,165 @@ export function Marquee({ items }) {
     </div>
   );
 }
+
+/* ----------------------------------------------------------------
+   CIUDAD DE NEÓN — skyline generado con semilla fija (siempre igual),
+   ventanas que se prenden y apagan, antenas, autos y dos aviones de papel.
+   Decorativo: aria-hidden, se pausa fuera de pantalla, quieto con reduced-motion.
+---------------------------------------------------------------- */
+function seeded(seed) {
+  return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const NEON = ["var(--color-mark-magenta)", "var(--color-mark-blue)", "var(--color-mark-teal)", "var(--color-mark-yellow)", "var(--color-mark-orange)"];
+const CITY_W = 1440, CITY_H = 320, STREET = 296;
+const CITY = (() => {
+  const r = seeded(7);
+  const out = [];
+  let x = -10, k = 0;
+  while (x < CITY_W) {
+    const w = 46 + Math.round(r() * 70);
+    const mid = Math.abs(x + w / 2 - CITY_W * 0.72) / CITY_W; // más alto hacia la derecha, detrás del anillo
+    const h = 70 + Math.round(r() * 120 + (0.5 - Math.min(mid, 0.5)) * 160);
+    const top = STREET - h;
+    const color = NEON[k % NEON.length];
+    const wins = [];
+    const cols = Math.floor((w - 12) / 13), rows = Math.floor((h - 22) / 17);
+    for (let c = 0; c < cols; c++) for (let j = 0; j < rows; j++) {
+      const v = r();
+      if (v < 0.42) wins.push({ x: x + 8 + c * 13, y: top + 12 + j * 17, live: v < 0.16, dur: (3 + r() * 7).toFixed(1), delay: (-r() * 9).toFixed(1) });
+    }
+    out.push({ x, w, h, top, color, wins, antenna: h > 220 && r() > 0.3 });
+    x += w + 6 + Math.round(r() * 10); k++;
+  }
+  return out;
+})();
+
+function PaperPlane({ dir }) {
+  return (
+    <div className={"plane-lane plane-" + dir}>
+      <svg className="plane" viewBox="0 0 120 40" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round">
+        <path className="plane-trail" d="M2 26 C 22 30, 38 18, 62 22" />
+        <path d="M70 20 L118 6 L92 34 L84 24 Z" />
+        <path d="M84 24 L118 6" />
+        <path d="M84 24 L82 32 L92 34" />
+      </svg>
+    </div>
+  );
+}
+
+export function NeonCity() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => el.classList.toggle("is-paused", !e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className="neon-scene is-paused" ref={ref} aria-hidden="true">
+      <PaperPlane dir="ltr" />
+      <PaperPlane dir="rtl" />
+      <svg className="neon-city" viewBox={`0 0 ${CITY_W} ${CITY_H}`} preserveAspectRatio="xMidYMax slice">
+        {CITY.map((b, i) => (
+          <g key={i} style={{color: b.color}}>
+            <rect className="nb-glow" x={b.x} y={b.top} width={b.w} height={b.h} rx="3" />
+            <rect className="nb-line" x={b.x} y={b.top} width={b.w} height={b.h} rx="3" />
+            {b.wins.map((w, j) => (
+              <rect key={j} className={w.live ? "nw nw-live" : "nw"} x={w.x} y={w.y} width="6" height="8" rx="1"
+                style={w.live ? {"--dur": w.dur + "s", "--delay": w.delay + "s"} : undefined} />
+            ))}
+            {b.antenna && <>
+              <line className="nb-line" x1={b.x + b.w / 2} y1={b.top} x2={b.x + b.w / 2} y2={b.top - 26} />
+              <circle className="n-beacon" cx={b.x + b.w / 2} cy={b.top - 28} r="3" style={{"--delay": (-(i % 5) * 0.4) + "s"}} />
+            </>}
+          </g>
+        ))}
+        <line className="n-street" x1="0" y1={STREET + 1} x2={CITY_W} y2={STREET + 1} />
+        <line className="n-lane" x1="0" y1={STREET + 13} x2={CITY_W} y2={STREET + 13} />
+        <rect className="n-car n-car-1" x="0" y={STREET + 5} width="22" height="5" rx="2.5" />
+        <rect className="n-car n-car-2" x="0" y={STREET + 17} width="18" height="5" rx="2.5" />
+        <rect className="n-car n-car-3" x="0" y={STREET + 5} width="16" height="5" rx="2.5" />
+      </svg>
+    </div>
+  );
+}
+
+const prefersReduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Cuenta desde `from` hasta `to` la primera vez que el dato entra en pantalla.
+   Sin JS o con reduced-motion se ve el número final. */
+export function CountStat({ to, from = 0, suffix = "", label }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReduced()) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.85) return; // ya visible: no parpadear
+    el.textContent = String(from);
+    let raf = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now(), dur = 1800;
+      const step = (t) => {
+        const p = Math.min((t - t0) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 4);
+        el.textContent = String(Math.round(from + (to - from) * eased));
+        if (p < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    }, { threshold: 0.6 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [to, from]);
+  return (
+    <div className="stat">
+      <span className="stat-num"><span ref={ref}>{to}</span><span className="suf">{suffix}</span></span>
+      <div className="stat-label">{label}</div>
+    </div>
+  );
+}
+
+/* Una palabra a la vez, deslizándose hacia arriba. Se pausa con hover/foco
+   y fuera de pantalla. Sin JS o con reduced-motion: la lista completa. */
+export function WordTicker({ words, label }) {
+  const [live, setLive] = useState(false);
+  const [idx, setIdx] = useState(0);
+  const [snap, setSnap] = useState(false);
+  const box = useRef(null);
+  const paused = useRef(false);
+  const visible = useRef(false);
+  useEffect(() => {
+    if (prefersReduced()) return;
+    setLive(true);
+    const io = new IntersectionObserver(([e]) => { visible.current = e.isIntersecting; });
+    if (box.current) io.observe(box.current);
+    const id = setInterval(() => {
+      if (!paused.current && visible.current) setIdx((i) => i + 1);
+    }, 2000);
+    return () => { clearInterval(id); io.disconnect(); };
+  }, []);
+  useEffect(() => {
+    if (idx !== words.length) return;
+    const t = setTimeout(() => { setSnap(true); setIdx(0); requestAnimationFrame(() => requestAnimationFrame(() => setSnap(false))); }, 650);
+    return () => clearTimeout(t);
+  }, [idx, words.length]);
+  const loop = [...words, words[0]];
+  return (
+    <div className="stat" ref={box}
+      onMouseEnter={() => (paused.current = true)} onMouseLeave={() => (paused.current = false)}
+      onFocus={() => (paused.current = true)} onBlur={() => (paused.current = false)}>
+      {live ? (
+        <span className="stat-num ticker" aria-label={words.join(", ")}>
+          <span className={"ticker-track" + (snap ? " is-snap" : "")} style={{"--i": idx}} aria-hidden="true">
+            {loop.map((w, i) => <span key={i} className="ticker-word">{w}</span>)}
+          </span>
+        </span>
+      ) : (
+        <span className="stat-num stat-list">{words.join(", ")}</span>
+      )}
+      <div className="stat-label">{label}</div>
+    </div>
+  );
+}
+

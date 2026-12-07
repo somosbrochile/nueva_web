@@ -1,153 +1,150 @@
 import React, { useRef, useState, useEffect } from 'react'
 import ReactDOM from 'react-dom/client'
-import { CustomCursor, Magnetic, FadeUp, StatNumber, Nav, Footer, PageTransition } from './site.jsx'
+import { CustomCursor, Magnetic, FadeUp, StatNumber, Nav, Footer, PageTransition, NeonCity, CountStat, WordTicker } from './site.jsx'
 import './styles.css'
 
-/* ── Carousel de texto con fade suave ──────────────────────────
-   Rota entre palabras cada 2s. Fade out 320ms → cambia → fade in.
-────────────────────────────────────────────────────────────── */
-function TextCarousel({ words }) {
-  return <span className="stat-num stat-list">{words.join(", ")}</span>;
-}
 
-/* ── Typewriter — escribe, pausa, borra, siguiente palabra ─────
-   Usa ref para estado interno → evita closures stale sin deps.
-────────────────────────────────────────────────────────────── */
-function Typewriter({ words }) {
-  return <span className="stat-num stat-list">{words.join(", ")}</span>;
-}
 
 const VALUES = [
   {
     t:        "Tu inversión, protegida.",
     d:        "Si algo no va a funcionar, te lo decimos antes de cobrarlo. Sin sorpresas, sin letra chica.",
-    gradFrom: "#f8ac08", gradTo: "#e47204", glowColor: "#f8ac08",
+    tone: "y",
   },
   {
     t:        "Resultados medibles, no likes vacíos.",
     d:        "Métricas que importan: agendamientos, consultas, ventas. No seguidores que no compran.",
-    gradFrom: "#e47204", gradTo: "#d00a5f", glowColor: "#e47204",
+    tone: "o",
   },
   {
     t:        "Tu tiempo vale.",
     d:        "El mal del emprendedor es querer hacerlo todo. Nosotros existimos para que crear contenido deje de ser tu carga y empiece a ser tu mayor ventaja competitiva.",
-    gradFrom: "#d00a5f", gradTo: "#491c4b", glowColor: "#d00a5f",
+    tone: "m",
   },
   {
     t:        "Tu marca, a otro nivel.",
     d:        "Contenido, branding y web que hacen que tu cliente diga 'quiero trabajar con ellos' antes de escribirte.",
-    gradFrom: "#491c4b", gradTo: "#206ea6", glowColor: "#206ea6",
+    tone: "b",
   },
 ];
 
-function ValueCard({ t, d, gradFrom, gradTo, glowColor, delay }) {
-  const glowRef = useRef(null);
-
-  const onMove = (e) => {
-    if (!glowRef.current) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width)  * 100;
-    const y = ((e.clientY - r.top)  / r.height) * 100;
-    glowRef.current.style.background =
-      `radial-gradient(circle 220px at ${x}% ${y}%, ${glowColor}30 0%, transparent 65%)`;
-    glowRef.current.style.opacity = "1";
-  };
-
-  const onLeave = () => {
-    if (glowRef.current) glowRef.current.style.opacity = "0";
-  };
-
+function ValueCard({ t, d, tone, i }) {
   return (
-    <FadeUp delay={delay}>
-      <div
-        className="value-wrap"
-        style={{"--vg-from": gradFrom, "--vg-to": gradTo}}
-      >
-        <div className="value-card glass" onMouseMove={onMove} onMouseLeave={onLeave}>
-          <div ref={glowRef} className="value-glow" />
-          <h3 className="value-title">{t}</h3>
-          <p  className="value-desc">{d}</p>
-        </div>
-      </div>
-    </FadeUp>
+    <div className={"value-card glass tone-" + tone} style={{"--k": i}}>
+      <span className="value-num">{String(i + 1).padStart(2, "0")}</span>
+      <h3 className="value-title">{t}</h3>
+      <p className="value-desc">{d}</p>
+    </div>
   );
 }
 
+/* ----------------------------------------------------------------
+   CABECERA — dos columnas de fotos reales que se deslizan en sentidos
+   opuestos con el scroll. Decorativo; quieto sin JS o con reduced-motion.
+---------------------------------------------------------------- */
+const COL_A = [
+  "assets/galeria/aerocopter-servicios-helicoptero-chile.jpg",
+  "assets/galeria/Parafernalia-joyas-anillos-plata-artesanales.jpg",
+  "assets/galeria/chris-bannister-tio-wom.jpg",
+];
+const COL_B = [
+  "assets/galeria/Doctor-claudio-rojas-ginecologo-antofagasta.jpg",
+  "assets/galeria/Modelo-sesion-fotos-somos-bro.jpg",
+  "assets/galeria/maquiyogui.paula.albornoz-creacion-contenido-santiago.jpg",
+];
+
+function PhotoColumns() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const paint = () => { raf = 0; el.style.setProperty("--sy", Math.min(window.scrollY, 1400).toFixed(0)); };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    paint();
+    return () => { window.removeEventListener("scroll", onScroll); if (raf) cancelAnimationFrame(raf); };
+  }, []);
+  const col = (list, cls) => (
+    <div className={"pc-col " + cls}>
+      {[...list, ...list].map((src, i) => (
+        <figure key={i} className="pc-shot"><img src={src} alt="" width="1080" height="1080" loading={i < 2 ? "eager" : "lazy"} decoding="async" /></figure>
+      ))}
+    </div>
+  );
+  return (
+    <div className="photo-columns hero-in" style={{"--d":"250ms"}} ref={ref} aria-hidden="true">
+      {col(COL_A, "pc-up")}
+      {col(COL_B, "pc-down")}
+    </div>
+  );
+}
+
+/* Las tarjetas de valores aparecen una a una al bajar y se quedan. */
+function useReveal(selector) {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const els = document.querySelectorAll(selector);
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+    }), { threshold: 0.35, rootMargin: "0px 0px -6% 0px" });
+    document.documentElement.classList.add("js-reveal");
+    els.forEach((el) => { el.classList.add("will-reveal"); io.observe(el); });
+    return () => io.disconnect();
+  }, [selector]);
+}
+
 function About() {
+  useReveal(".value-card");
   return (
     <PageTransition>
       <Nav active="/nosotros" />
-      <header className="page-head">
+      <header className="page-head about-head">
         <div className="container">
-          <FadeUp delay={0.05}><h1 style={{marginTop:24,maxWidth:"15ch"}}>Agencia creativa. Foco en <span className="hl">resultados.</span></h1></FadeUp>
-          <FadeUp delay={0.12}>
-            <p style={{maxWidth:"60ch",fontSize:20,marginTop:32,color:"var(--ink-2)"}}>
-              Somos una agencia creativa con base en Santiago, Chile. Trabajamos con empresas y marcas que quieren comunicar mejor — con contenido que genera autoridad, identidades que se recuerdan y sitios web que convierten. Sin rodeos, sin relleno. Solo trabajo bien hecho.
-            </p>
-          </FadeUp>
+          <div className="about-head-grid">
+            <div>
+              <FadeUp delay={0.05}><h1 style={{marginTop:24,maxWidth:"15ch"}}>Agencia creativa. Foco en <span className="hl">resultados.</span></h1></FadeUp>
+              <FadeUp delay={0.12}>
+                <p style={{maxWidth:"60ch",fontSize:20,marginTop:32,color:"var(--ink-2)"}}>
+                  Somos una agencia creativa con base en Santiago, Chile. Trabajamos con empresas y marcas que quieren comunicar mejor — con contenido que genera autoridad, identidades que se recuerdan y sitios web que convierten. Sin rodeos, sin relleno. Solo trabajo bien hecho.
+                </p>
+              </FadeUp>
+            </div>
+            <PhotoColumns />
+          </div>
         </div>
       </header>
 
       {/* VALORES */}
-      <section>
+      <section className="band about-values">
         <div className="container">
-          <div className="about-values-grid" style={{display:"grid",gridTemplateColumns:"1fr 1.3fr",gap:80,alignItems:"start"}}>
-            <div>
+          <div className="about-values-grid">
+            <div className="about-values-head">
               <FadeUp delay={0.05}>
                 <h2 style={{marginTop:16,maxWidth:"14ch"}}>
-                  Así trabajamos tu <span className="hl hl-m">marca.</span>
+                  Así trabajamos tu <span className="hl hl-y">marca.</span>
                 </h2>
               </FadeUp>
             </div>
-            <div className="about-values-cards" style={{display:"grid",gap:20}}>
+            <div className="about-values-cards">
               {VALUES.map((v, i) => (
-                <ValueCard
-                  key={v.t}
-                  t={v.t}
-                  d={v.d}
-                  gradFrom={v.gradFrom}
-                  gradTo={v.gradTo}
-                  glowColor={v.glowColor}
-                  delay={i * 0.07}
-                />
+                <ValueCard key={v.t} t={v.t} d={v.d} tone={v.tone} i={i} />
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* STATS */}
-      <section style={{position:"relative", overflow:"hidden"}}>
+      {/* STATS — de noche, con la ciudad */}
+      <section className="about-night about-stats">
+        <NeonCity />
         <div className="container" style={{position:"relative", zIndex:1}}>
-          <FadeUp>
-            <div className="stats-grid">
-
-              {/* 1 — Año desde */}
-              <div className="stat">
-                <StatNumber to={2022} />
-                <div className="stat-label">Trabajando contigo</div>
-              </div>
-
-              {/* 2 — Views */}
-              <div className="stat">
-                <StatNumber to={21} suffix="M+" />
-                <div className="stat-label">Views generadas</div>
-              </div>
-
-              {/* 3 — Carousel industrias */}
-              <div className="stat">
-                <TextCarousel words={["Salud","Legal","Finanzas","Lifestyle","Educación"]} />
-                <div className="stat-label">Industrias</div>
-              </div>
-
-              {/* 4 — Typewriter ubicación */}
-              <div className="stat">
-                <Typewriter words={["Santiago","Chile","LATAM"]} />
-                <div className="stat-label">Dónde operamos</div>
-              </div>
-
-            </div>
-          </FadeUp>
+          <div className="stats-grid">
+            <CountStat to={2022} from={2000} label="Trabajando contigo" />
+            <CountStat to={21} suffix="M+" label="Views generadas" />
+            <WordTicker words={["Salud","Legal","Finanzas","Lifestyle","Educación"]} label="Industrias" />
+            <WordTicker words={["Santiago","Chile","LATAM"]} label="Dónde operamos" />
+          </div>
         </div>
       </section>
 

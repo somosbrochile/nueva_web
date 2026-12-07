@@ -1425,24 +1425,24 @@ footer { padding: 0 0 var(--space-xl); }
 }
 
 /* ----- servicios: each row writes itself in as you scroll, then stays ----- */
-.svc-section.will-reveal .num,
-.svc-section.will-reveal h3,
-.svc-section.will-reveal .body p,
-.svc-section.will-reveal .body li {
+.js-reveal .svc-section.will-reveal .num,
+.js-reveal .svc-section.will-reveal h3,
+.js-reveal .svc-section.will-reveal .body p,
+.js-reveal .svc-section.will-reveal .body li {
   opacity: 0;
   transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
 }
-.svc-section.will-reveal .num { transform: translateY(28px); }
-.svc-section.will-reveal h3 { transform: translateY(28px); }
-.svc-section.will-reveal .body p { transform: translateX(40px); }
-.svc-section.will-reveal .body li { transform: translateX(40px); }
-.svc-section.is-in .num,
-.svc-section.is-in h3,
-.svc-section.is-in .body p,
-.svc-section.is-in .body li { opacity: 1; transform: none; }
-.svc-section.is-in h3 { transition-delay: 90ms; }
-.svc-section.is-in .body p { transition-delay: 220ms; }
-.svc-section.is-in .body li { transition-delay: calc(340ms + var(--j, 0) * 90ms); }
+.js-reveal .svc-section.will-reveal .num { transform: translateY(28px); }
+.js-reveal .svc-section.will-reveal h3 { transform: translateY(28px); }
+.js-reveal .svc-section.will-reveal .body p { transform: translateX(40px); }
+.js-reveal .svc-section.will-reveal .body li { transform: translateX(40px); }
+.js-reveal .svc-section.will-reveal.is-in .num,
+.js-reveal .svc-section.will-reveal.is-in h3,
+.js-reveal .svc-section.will-reveal.is-in .body p,
+.js-reveal .svc-section.will-reveal.is-in .body li { opacity: 1; transform: none; }
+.js-reveal .svc-section.will-reveal.is-in h3 { transition-delay: 90ms; }
+.js-reveal .svc-section.will-reveal.is-in .body p { transition-delay: 220ms; }
+.js-reveal .svc-section.will-reveal.is-in .body li { transition-delay: calc(340ms + var(--j, 0) * 90ms); }
 
 /* ----- the closing card lights up once as it arrives, and on hover ----- */
 .cta-card { position: relative; overflow: hidden; transition: border-color 600ms var(--ease-out), background 600ms var(--ease-out); }
@@ -1460,3 +1460,42 @@ footer { padding: 0 0 var(--space-xl); }
   .cta-card:hover { border-color: var(--color-accent); background: color-mix(in oklab, var(--color-accent) 6%, var(--color-paper-2)); }
   .cta-card:hover::after { animation: ctaSweepHover 1400ms var(--ease-in-out) 1 both; }
 }
+
+/* =================================================================
+   NOSOTROS — photo columns in the head, values on the band, city stats
+================================================================= */
+.about-head { padding-bottom: var(--space-3xl); }
+.about-head-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--space-2xl); align-items: center; }
+.about-head-grid h1 { font-size: clamp(52px, 5.8vw, 100px); }
+.photo-columns {
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md);
+  height: clamp(420px, 40vw, 560px); overflow: hidden; border-radius: var(--radius-card);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, var(--color-ink) 14%, var(--color-ink) 86%, transparent);
+          mask-image: linear-gradient(to bottom, transparent, var(--color-ink) 14%, var(--color-ink) 86%, transparent);
+}
+.pc-col { display: flex; flex-direction: column; gap: var(--space-md); will-change: transform; }
+.pc-up   { transform: translateY(calc(var(--sy, 0) * -0.35px)); }
+.pc-down { transform: translateY(calc(-50% + var(--sy, 0) * 0.35px)); }
+.pc-shot { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-card); border: 1px solid var(--color-rule-2); flex: none; }
+.pc-shot img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 900px) {
+  .about-head-grid { grid-template-columns: minmax(0, 1fr); }
+  .photo-columns { height: 360px; }
+}
+
+.about-values-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--space-3xl); align-items: start; }
+.about-values-head { position: sticky; top: 140px; }
+.about-values-cards { display: grid; gap: var(--space-lg); }
+.value-card { position: relative; padding: var(--space-xl) var(--space-xl) var(--space-xl) calc(var(--space-xl) + var(--space-xs)); overflow: hidden; }
+.value-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--tone); transform-origin: top; }
+.value-num { display: block; font-family: var(--font-display); font-weight: 600; font-size: clamp(32px, 3vw, 44px); line-height: 1; color: var(--tone); letter-spacing: var(--tracking-display); margin-bottom: var(--space-md); }
+.js-reveal .value-card.will-reveal { opacity: 0; transform: translateY(40px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+.js-reveal .value-card.will-reveal::before { transform: scaleY(0); transition: transform 900ms var(--ease-out) 250ms; }
+.js-reveal .value-card.will-reveal.is-in { opacity: 1; transform: none; }
+.js-reveal .value-card.will-reveal.is-in::before { transform: scaleY(1); }
+@media (max-width: 900px) {
+  .about-values-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .about-values-head { position: static; }
+}
+
+.about-stats { padding-top: var(--space-3xl); }
