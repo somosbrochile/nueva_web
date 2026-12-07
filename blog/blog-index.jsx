@@ -18,7 +18,6 @@ function BlogIndex() {
 
       <header className="page-head">
         <div className="container">
-          <FadeUp><span className="eyebrow">Blog</span></FadeUp>
           <FadeUp delay={0.05}>
             <h1 style={{ marginTop: 24, maxWidth: '18ch' }}>
               Ideas que <span className="grad-text">generan resultados.</span>
@@ -46,13 +45,13 @@ function BlogIndex() {
                     padding: '8px 20px',
                     borderRadius: 999,
                     border: '1px solid var(--line)',
-                    background: activeCategory === cat ? 'var(--orange)' : 'transparent',
-                    color: '#fff',
-                    fontFamily: 'var(--font-h)',
-                    fontWeight: 700,
+                    background: activeCategory === cat ? 'var(--color-accent)' : 'transparent',
+                    color: activeCategory === cat ? 'var(--color-accent-ink)' : 'var(--color-ink)',
+                    fontFamily: 'var(--font-body)',
+                    fontWeight: 600,
                     fontSize: 14,
                     cursor: 'pointer',
-                    transition: 'all 200ms'
+                    transition: 'background-color 200ms, color 200ms'
                   }}
                 >
                   {cat}
@@ -98,15 +97,13 @@ function BlogIndex() {
                       )}
                       <div style={{ padding: 28, display: 'flex', flexDirection: 'column', flex: 1 }}>
                         <span style={{
-                          fontSize: 12,
-                          fontWeight: 700,
-                          color: 'var(--orange)',
-                          textTransform: 'uppercase',
-                          letterSpacing: '0.08em'
+                          fontSize: 13,
+                          fontWeight: 600,
+                          color: 'var(--orange)'
                         }}>
                           {article.category}
                         </span>
-                        <h2 style={{ fontSize: 22, marginTop: 12, color: '#fff', lineHeight: 1.3 }}>
+                        <h2 style={{ fontSize: 22, marginTop: 12, color: 'var(--color-ink)', lineHeight: 1.3 }}>
                           {article.title}
                         </h2>
                         <p style={{ color: 'var(--ink-2)', marginTop: 12, fontSize: 15, lineHeight: 1.6 }}>

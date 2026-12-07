@@ -136,10 +136,7 @@ function RedesSociales() {
 
       {/* HERO */}
       <header className="page-head dx-head">
-        <div className="blob" style={{background:"radial-gradient(circle,#206ea6,transparent 70%)"}} />
-        <div className="blob" style={{background:"radial-gradient(circle,#d00a5f,transparent 70%)", top:"auto", bottom:-220, right:"auto", left:-160, opacity:.25}} />
         <div className="container">
-          <FadeUp><span className="eyebrow">Redes sociales para empresas · Santiago, CL</span></FadeUp>
           <FadeUp delay={0.05}>
             <h1 style={{marginTop:24}}>Contenido que trabaja<br /><span className="grad-text">mientras tú trabajas.</span></h1>
           </FadeUp>
@@ -174,7 +171,6 @@ function RedesSociales() {
       <section id="que-incluye">
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp><span className="eyebrow">01 · El servicio</span></FadeUp>
             <FadeUp delay={0.05}><h2>Un equipo completo, <span className="grad-text">por una fracción</span> del costo</h2></FadeUp>
             <FadeUp delay={0.1}>
               <p>
@@ -202,7 +198,6 @@ function RedesSociales() {
       <section id="planes" style={{paddingTop:0}}>
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp><span className="eyebrow">02 · Los planes</span></FadeUp>
             <FadeUp delay={0.05}><h2>Tres niveles de <span className="grad-text">gestión</span></h2></FadeUp>
             <FadeUp delay={0.1}>
               <p>
@@ -231,7 +226,6 @@ function RedesSociales() {
       <section id="como-funciona" style={{paddingTop:0}}>
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp><span className="eyebrow">03 · El proceso</span></FadeUp>
             <FadeUp delay={0.05}><h2>Cómo gestionamos <span className="grad-text">tus redes</span></h2></FadeUp>
             <FadeUp delay={0.1}>
               <p>Cuatro pasos. Tú apruebas, nosotros ejecutamos. Sin sorpresas, sin contenido genérico.</p>
@@ -254,7 +248,6 @@ function RedesSociales() {
       <section id="para-quien" style={{paddingTop:0}}>
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp><span className="eyebrow">04 · Para quién</span></FadeUp>
             <FadeUp delay={0.05}><h2>Es para ti <span className="grad-text">si…</span></h2></FadeUp>
           </div>
 
@@ -300,7 +293,6 @@ function RedesSociales() {
       <section id="preguntas-frecuentes" style={{paddingTop:0}}>
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp><span className="eyebrow">05 · FAQ</span></FadeUp>
             <FadeUp delay={0.05}><h2>Preguntas <span className="grad-text">frecuentes</span></h2></FadeUp>
           </div>
           <FadeUp>

@@ -46,7 +46,7 @@ function ContactForm() {
         <div style={{
           display:"flex", alignItems:"center", gap:12,
           padding:"16px 20px", borderRadius:12,
-          background:"rgba(88,187,160,0.12)", border:"1px solid rgba(88,187,160,0.3)",
+          background:"color-mix(in oklab, var(--color-brand-teal) 12%, transparent)", border:"1px solid color-mix(in oklab, var(--color-brand-teal) 30%, transparent)",
           color:"var(--teal)", fontSize:15, fontWeight:500,
         }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M20 6L9 17l-5-5"/></svg>
@@ -58,7 +58,7 @@ function ContactForm() {
         <div style={{
           display:"flex", alignItems:"center", gap:12,
           padding:"16px 20px", borderRadius:12,
-          background:"rgba(208,10,95,0.1)", border:"1px solid rgba(208,10,95,0.3)",
+          background:"color-mix(in oklab, var(--color-brand-magenta) 10%, transparent)", border:"1px solid color-mix(in oklab, var(--color-brand-magenta) 30%, transparent)",
           color:"var(--magenta)", fontSize:15, fontWeight:500,
         }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
@@ -88,9 +88,7 @@ function Contact() {
     <PageTransition>
       <Nav active="/contacto" />
       <header className="page-head">
-        <div className="blob" style={{background:"radial-gradient(circle,#f8ac08,transparent 70%)"}} />
         <div className="container">
-          <FadeUp><span className="eyebrow">Contacto</span></FadeUp>
           <FadeUp delay={0.05}><h1 style={{marginTop:24,maxWidth:"14ch"}}>Tu proyecto <span className="grad-text">empieza aquí.</span></h1></FadeUp>
           <FadeUp delay={0.12}>
             <p style={{maxWidth:"58ch",fontSize:20,marginTop:32,color:"var(--ink-2)"}}>
@@ -113,8 +111,8 @@ function Contact() {
                   <a className="wa-btn" href="#form" style={{width:"100%",boxSizing:"border-box"}} onClick={e=>{e.preventDefault();document.querySelector('.contact-form')?.scrollIntoView({behavior:'smooth'})}}>
                     <svg className="wa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                     <div style={{display:"flex",flexDirection:"column",alignItems:"flex-start",gap:2}}>
-                      <span style={{fontWeight:700}}>Escríbenos por el formulario</span>
-                      <span style={{fontSize:12,opacity:.7,fontWeight:500}}>Respondemos en menos de 24h</span>
+                      <span style={{fontWeight:600}}>Escríbenos por el formulario</span>
+                      <span style={{fontSize:13,fontWeight:500}}>Respondemos en menos de 24h</span>
                     </div>
                   </a>
                 </Magnetic>

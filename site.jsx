@@ -9,150 +9,35 @@ import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useSc
    (Framer Motion, page-enter animation, etc.)
    ------------------------------------------------------------------ */
 export function CustomCursor() {
-  useEffect(() => {
-    // Create elements directly in body — completely outside React's tree
-    const dot  = document.createElement("div");
-    const ring = document.createElement("div");
-    dot.className  = "cursor-dot";
-    ring.className = "cursor-ring";
-    // Start off-screen and invisible; revealed on first mousemove
-    dot.style.opacity  = "0";
-    ring.style.opacity = "0";
-    document.body.appendChild(dot);
-    document.body.appendChild(ring);
-
-    let mx=0, my=0, dx=0, dy=0, rx=0, ry=0, primed=false, raf=null;
-
-    const onMove = (e) => {
-      mx = e.clientX; my = e.clientY;
-      if (!primed) {
-        // Snap to position immediately on first move (no lerp lag)
-        dx = mx; dy = my; rx = mx; ry = my;
-        primed = true;
-      }
-    };
-
-    const onOver = (e) => {
-      const isDrag  = !!e.target.closest("[data-drag]");
-      const isHover = !!e.target.closest("a, button, [data-magnetic], input, textarea, select");
-      if (isDrag) {
-        dot.className  = "cursor-dot is-drag";
-        ring.className = "cursor-ring is-drag";
-      } else if (isHover) {
-        dot.className  = "cursor-dot is-hover";
-        ring.className = "cursor-ring is-hover";
-      } else {
-        dot.className  = "cursor-dot";
-        ring.className = "cursor-ring";
-      }
-    };
-
-    document.addEventListener("mousemove", onMove, { passive: true });
-    document.addEventListener("mouseover", onOver, { passive: true });
-
-    const tick = () => {
-      dx += (mx - dx) * 0.55;
-      dy += (my - dy) * 0.55;
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
-
-      dot.style.transform  = `translate(${dx}px,${dy}px) translate(-50%,-50%)`;
-      ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
-
-      // Opacity forced to 1 every frame once primed — immune to CSS cascade
-      if (primed) {
-        dot.style.opacity  = "1";
-        ring.style.opacity = "1";
-      }
-
-      raf = requestAnimationFrame(tick);
-    };
-    tick();
-
-    return () => {
-      cancelAnimationFrame(raf);
-      document.removeEventListener("mousemove", onMove);
-      document.removeEventListener("mouseover", onOver);
-      dot.remove();
-      ring.remove();
-    };
-  }, []);
-
-  // Nothing rendered into React's vDOM — elements live directly in body
+  // Cursor propio retirado: el sitio usa el puntero del sistema.
   return null;
 }
 
 /* ------------------------------------------------------------------
    2. MAGNETIC BUTTON — translate towards cursor when near
    ------------------------------------------------------------------ */
-export function Magnetic({ children, strength = 0.35, className = "" }) {
-  const ref = useRef(null);
-  const tx = useRef(0), ty = useRef(0);
-  const cur = useRef({ x: 0, y: 0 });
-  const raf = useRef(null);
-  const tick = () => {
-    cur.current.x += (tx.current - cur.current.x) * 0.18;
-    cur.current.y += (ty.current - cur.current.y) * 0.18;
-    if (ref.current) ref.current.style.transform = `translate(${cur.current.x}px, ${cur.current.y}px)`;
-    if (Math.abs(tx.current - cur.current.x) > 0.1 || Math.abs(ty.current - cur.current.y) > 0.1) {
-      raf.current = requestAnimationFrame(tick);
-    } else { raf.current = null; }
-  };
-  const ensureTick = () => { if (!raf.current) raf.current = requestAnimationFrame(tick); };
-  const onMove = (e) => {
-    const r = ref.current.getBoundingClientRect();
-    tx.current = (e.clientX - (r.left + r.width / 2)) * strength;
-    ty.current = (e.clientY - (r.top + r.height / 2)) * strength;
-    ensureTick();
-  };
-  const onLeave = () => { tx.current = 0; ty.current = 0; ensureTick(); };
-  useEffect(() => () => raf.current && cancelAnimationFrame(raf.current), []);
-  return (
-    <span
-      ref={ref}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      className={className}
-      data-magnetic
-      style={{ display: "inline-block", willChange: "transform" }}
-    >
-      {children}
-    </span>
-  );
+export function Magnetic({ children, className = "" }) {
+  // Efecto magnético retirado; se mantiene el wrapper para no tocar el marcado.
+  return <span className={className} style={{ display: "inline-block" }}>{children}</span>;
 }
 
 /* ------------------------------------------------------------------
    3. REVEAL ON SCROLL — fade-up + slide-in primitives
    ------------------------------------------------------------------ */
-export function FadeUp({ children, delay = 0, y = 16, className = "", as = "div" }) {
-  const Comp = motion[as];
-  return (
-    <Comp
-      className={className}
-      initial={{ opacity: 0, y, filter: "blur(6px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.65, delay, ease: [0.23, 1, 0.32, 1] }}
-    >
-      {children}
-    </Comp>
-  );
+export function FadeUp({ children, className = "", as = "div" }) {
+  // Sin reveal al hacer scroll: el contenido se ve siempre, también sin JavaScript.
+  const Tag = as;
+  return <Tag className={className}>{children}</Tag>;
 }
 
 /* Word-by-word headline reveal with mask */
-export function RevealHeadline({ lines, delay = 0 }) {
+export function RevealHeadline({ lines }) {
+  // La entrada del titular es una animación CSS (.reveal-line > span): corre sin JS.
   return (
     <h1>
       {lines.map((line, li) => (
         <span key={li} className="reveal-line">
-          <motion.span
-            style={{ display: "inline-block" }}
-            initial={{ y: "110%" }}
-            animate={{ y: "0%" }}
-            transition={{ duration: 0.75, ease: [0.23, 1, 0.32, 1], delay: delay + li * 0.1 }}
-          >
-            {line}
-          </motion.span>
+          <span className="reveal-line-inner" style={{ "--d": `${li * 90}ms` }}>{line}</span>
         </span>
       ))}
     </h1>
@@ -162,28 +47,8 @@ export function RevealHeadline({ lines, delay = 0 }) {
 /* ------------------------------------------------------------------
    4. STATS COUNTER
    ------------------------------------------------------------------ */
-export function StatNumber({ to, suffix = "", duration = 1.6 }) {
-  const ref = useRef(null);
-  const [val, setVal] = useState(0);
-  useEffect(() => {
-    let raf, started=false, t0=0;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !started) {
-        started = true;
-        const tick = (now) => {
-          if (!t0) t0 = now;
-          const p = Math.min((now - t0) / (duration * 1000), 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          setVal(Math.round(to * eased));
-          if (p < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      }
-    }, { threshold: 0.4 });
-    if (ref.current) obs.observe(ref.current);
-    return () => { obs.disconnect(); cancelAnimationFrame(raf); };
-  }, [to, duration]);
-  return <span ref={ref} className="stat-num">{val}<span className="suf">{suffix}</span></span>;
+export function StatNumber({ to, suffix = "" }) {
+  return <span className="stat-num">{to}<span className="suf">{suffix}</span></span>;
 }
 
 /* ------------------------------------------------------------------

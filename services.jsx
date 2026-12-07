@@ -3,58 +3,6 @@ import ReactDOM from 'react-dom/client'
 import { CustomCursor, Magnetic, FadeUp, Nav, Footer, PageTransition } from './site.jsx'
 import './styles.css'
 
-/* ── Claqueta de cine — ilustración CSS pura ─────────────────── */
-function Clapperboard() {
-  return (
-    <div className="clap-outer" aria-hidden="true">
-      <div className="clap-inner">
-        <div className="clap">
-
-          {/* Brazo superior — pieza que golpea */}
-          <div className="clap-arm">
-            <div className="clap-arm-hinge" />
-          </div>
-
-          {/* Cuerpo principal */}
-          <div className="clap-body">
-
-            {/* Banda de rayas diagonales en el tope del cuerpo */}
-            <div className="clap-body-stripe" />
-
-            {/* Área de información */}
-            <div className="clap-info">
-              <div className="clap-row">
-                <span className="clap-label">PROD.</span>
-                <span className="clap-val">SOMOS BRO</span>
-              </div>
-              <div className="clap-divider" />
-              <div className="clap-row">
-                <span className="clap-label">DIR.</span>
-                <span className="clap-val">SANTIAGO, CL</span>
-              </div>
-              <div className="clap-divider" />
-              <div className="clap-bottom">
-                <div className="clap-cell">
-                  <span className="clap-label">SCENE</span>
-                  <span className="clap-val">01</span>
-                </div>
-                <div className="clap-cell">
-                  <span className="clap-label">TAKE</span>
-                  <span className="clap-val">∞</span>
-                </div>
-                <div className="clap-cell">
-                  <span className="clap-label">ROLL</span>
-                  <span className="clap-val">2025</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 const SERVICES = [
   { num: "01", id: "contenido", title: "Creación de contenido para empresas",
@@ -79,12 +27,10 @@ function Services() {
     <PageTransition>
       <Nav active="/servicios" />
       <header className="page-head">
-        <div className="blob" style={{background:"radial-gradient(circle,#d00a5f,transparent 70%)"}} />
         <div className="container">
           <div className="services-head-split">
             {/* Texto izquierda */}
             <div>
-              <FadeUp><span className="eyebrow">Servicios</span></FadeUp>
               <FadeUp delay={0.05}><h1 style={{marginTop:24,maxWidth:"14ch"}}>Cinco especialidades. <span className="grad-text">Un equipo.</span></h1></FadeUp>
               <FadeUp delay={0.12}>
                 <p style={{maxWidth:"52ch",fontSize:20,marginTop:32,color:"var(--ink-2)"}}>
@@ -92,10 +38,6 @@ function Services() {
                 </p>
               </FadeUp>
             </div>
-            {/* Claqueta CSS derecha */}
-            <FadeUp delay={0.2}>
-              <Clapperboard />
-            </FadeUp>
           </div>
         </div>
       </header>

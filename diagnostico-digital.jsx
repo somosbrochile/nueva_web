@@ -123,10 +123,7 @@ function Diagnostico() {
 
       {/* HERO */}
       <header className="page-head dx-head">
-        <div className="blob" style={{background:"radial-gradient(circle,#d00a5f,transparent 70%)"}} />
-        <div className="blob" style={{background:"radial-gradient(circle,#206ea6,transparent 70%)", top:"auto", bottom:-220, right:"auto", left:-160, opacity:.25}} />
         <div className="container">
-          <FadeUp><span className="eyebrow">Diagnóstico digital · Santiago, CL</span></FadeUp>
           <FadeUp delay={0.05}>
             <h1 style={{marginTop:24}}>¿Tu empresa se&nbsp;ve<br /><span className="grad-text">como lo que vale?</span></h1>
           </FadeUp>
@@ -162,7 +159,6 @@ function Diagnostico() {
       <section id="planes">
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp><span className="eyebrow">01 · Los planes</span></FadeUp>
             <FadeUp delay={0.05}><h2>Dos niveles de <span className="grad-text">diagnóstico</span></h2></FadeUp>
             <FadeUp delay={0.1}>
               <p>
@@ -191,7 +187,6 @@ function Diagnostico() {
       <section id="como-funciona" style={{paddingTop:0}}>
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp><span className="eyebrow">02 · El proceso</span></FadeUp>
             <FadeUp delay={0.05}><h2>Cómo funciona el <span className="grad-text">diagnóstico</span></h2></FadeUp>
             <FadeUp delay={0.1}>
               <p>Tres pasos. Sin formularios largos, sin propuestas genéricas, sin presión de venta.</p>
@@ -214,7 +209,6 @@ function Diagnostico() {
       <section id="para-quien" style={{paddingTop:0}}>
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp><span className="eyebrow">03 · Para quién</span></FadeUp>
             <FadeUp delay={0.05}><h2>Está hecho para <span style={{whiteSpace:"nowrap"}}>ti <span className="grad-text">si…</span></span></h2></FadeUp>
           </div>
 
@@ -260,7 +254,6 @@ function Diagnostico() {
       <section id="preguntas-frecuentes" style={{paddingTop:0}}>
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp><span className="eyebrow">04 · FAQ</span></FadeUp>
             <FadeUp delay={0.05}><h2>Preguntas <span className="grad-text">frecuentes</span></h2></FadeUp>
           </div>
           <FadeUp>

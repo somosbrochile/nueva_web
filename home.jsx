@@ -18,173 +18,17 @@ if (IS_SAFARI) document.documentElement.classList.add("is-safari");
 const INSTAGRAM_TOKEN = ""; // 👈 pega tu token aquí
 
 /* ----------------------------------------------------------------
-   ESFERA 3D — elemento decorativo para "Quiénes somos"
-   Técnica: CSS preserve-3d + 3 anillos orbitales animados.
-   Parallax en Y via scroll → JS lerp + rAF (sin librerías).
+   ABOUT SECTION
 ---------------------------------------------------------------- */
-function OrbScene() {
-  const groupRef = useRef(null);
-
-  useEffect(() => {
-    const group = groupRef.current;
-    if (!group) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let current = 0;
-    let raf     = null;
-    let active  = false;
-    const lerp  = (a, b, t) => a + (b - a) * t;
-
-    const tick = () => {
-      const target = window.scrollY * 0.15;
-      current = lerp(current, target, 0.05);
-      if (group) group.style.transform = `rotateY(${current}deg)`;
-      if (active) raf = requestAnimationFrame(tick);
-    };
-
-    // Solo corre cuando la sección está visible
-    const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        if (!active) { active = true; raf = requestAnimationFrame(tick); }
-      } else {
-        active = false;
-        if (raf !== null) { cancelAnimationFrame(raf); raf = null; }
-      }
-    }, { threshold: 0 });
-
-    io.observe(group.closest("section") || group);
-    active = true;
-    raf = requestAnimationFrame(tick);
-
-    return () => {
-      active = false;
-      if (raf !== null) cancelAnimationFrame(raf);
-      io.disconnect();
-    };
-  }, []);
-
-  return (
-    <div className="orb-scene" aria-hidden="true">
-      <div className="orb-group" ref={groupRef}>
-        {/* Esfera central */}
-        <div className="orb">
-          <div className="orb-shine" />
-        </div>
-        {/* Anillos orbitales — distintos ejes y velocidades */}
-        <div className="orb-ring orb-ring-1" />
-        <div className="orb-ring orb-ring-2" />
-        <div className="orb-ring orb-ring-3" />
-      </div>
-    </div>
-  );
-}
-
-/* ----------------------------------------------------------------
-   ABOUT SECTION — con canvas de partículas tipo polvo lunar
----------------------------------------------------------------- */
-const PARTICLE_COLORS = ["#e47204","#d00a5f","#206ea6","#f8ac08","#491c4b"];
-
 function AboutSection() {
   const sectionRef = useRef(null);
-  const canvasRef  = useRef(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const canvas  = canvasRef.current;
-    if (!section || !canvas) return;
-
-    const ctx = canvas.getContext("2d");
-    let particles = [];
-    let rafId;
-
-    /* --- tamaño del canvas sincronizado con la sección --- */
-    const resize = () => {
-      canvas.width  = section.offsetWidth;
-      canvas.height = section.offsetHeight;
-    };
-    resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(section);
-
-    const MAX_PARTICLES = IS_SAFARI ? 8 : 20;
-
-    /* --- spawnea partículas respetando el límite máximo --- */
-    const spawn = (x, y) => {
-      const slots = MAX_PARTICLES - particles.length;
-      if (slots <= 0) return;
-      const n = Math.min(3 + Math.floor(Math.random() * 3), slots);
-      for (let i = 0; i < n; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 0.6 + Math.random() * 1.8;
-        particles.push({
-          x, y,
-          vx:    Math.cos(angle) * speed,
-          vy:    Math.sin(angle) * speed - 0.8,
-          size:  1.5 + Math.random() * 2.5,
-          color: PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)],
-          alpha: 0.75 + Math.random() * 0.25,
-          decay: 0.016 + Math.random() * 0.024,
-        });
-      }
-    };
-
-    // Throttle a un frame por evento usando rAF; cancela el pendiente antes de crear uno nuevo
-    let moveRaf = null;
-    const onMove = (e) => {
-      if (moveRaf !== null) return;
-      moveRaf = requestAnimationFrame(() => {
-        moveRaf = null;
-        const r = section.getBoundingClientRect();
-        spawn(e.clientX - r.left, e.clientY - r.top);
-      });
-    };
-    section.addEventListener("mousemove", onMove, { passive: true });
-
-    /* --- loop de animación --- */
-    const tick = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Elimina partículas agotadas en lugar de solo filtrar — libera refs del array
-      for (let i = particles.length - 1; i >= 0; i--) {
-        if (particles[i].alpha <= 0) particles.splice(i, 1);
-      }
-
-      for (const p of particles) {
-        p.x     += p.vx;
-        p.y     += p.vy;
-        p.vy    += 0.045;
-        p.vx    *= 0.97;
-        p.alpha -= p.decay;
-
-        ctx.globalAlpha = Math.max(0, p.alpha);
-        ctx.fillStyle   = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, Math.max(0.5, p.size / 2), 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.globalAlpha = 1;
-      rafId = requestAnimationFrame(tick);
-    };
-    tick();
-
-    return () => {
-      section.removeEventListener("mousemove", onMove);
-      if (moveRaf !== null) cancelAnimationFrame(moveRaf);
-      cancelAnimationFrame(rafId);
-      ro.disconnect();
-    };
-  }, []);
 
   return (
     <section ref={sectionRef} style={{position:"relative"}}>
-      {/* Canvas overlay — pointer-events:none para no bloquear clicks */}
-      <canvas ref={canvasRef} className="about-particles-canvas" />
       <div className="container" style={{position:"relative", zIndex:1}}>
         <div className="about-split">
           {/* Texto — izquierda */}
           <div>
-            <FadeUp><span className="eyebrow">Quiénes somos</span></FadeUp>
             <FadeUp delay={0.05}><h2 style={{marginTop:16}}>Agencia creativa <span className="grad-text">con foco en resultados.</span></h2></FadeUp>
             <FadeUp delay={0.1}>
               <p style={{fontSize:18,marginTop:24,lineHeight:1.65,maxWidth:"50ch"}}>
@@ -197,10 +41,6 @@ function AboutSection() {
               </div>
             </FadeUp>
           </div>
-          {/* Esfera 3D — derecha */}
-          <FadeUp delay={0.2}>
-            <OrbScene />
-          </FadeUp>
         </div>
       </div>
     </section>
@@ -225,7 +65,6 @@ function GaleriaSection() {
       <div className="container">
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:56,gap:24,flexWrap:"wrap"}}>
           <div>
-            <FadeUp><span className="eyebrow">Nuestro trabajo</span></FadeUp>
             <FadeUp delay={0.05}><h2 style={{marginTop:16}}>Detrás de <span className="grad-text">cámara.</span></h2></FadeUp>
           </div>
           <FadeUp delay={0.1}>
@@ -310,7 +149,6 @@ function SocialSection() {
       <div className="container">
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:56,gap:24,flexWrap:"wrap"}}>
           <div>
-            <FadeUp><span className="eyebrow">Redes sociales</span></FadeUp>
             <FadeUp delay={0.05}>
               <h2 style={{marginTop:16,maxWidth:"20ch"}}>
                 Síguenos y ve el trabajo <span className="grad-text">en tiempo real.</span>
@@ -358,156 +196,12 @@ const PORTFOLIO = [
   { brand: "Pamela Olivares", tag: "Diseño web · Marca personal", img: "assets/portfolio/pamela-olivares-abogada-familia-santiago.png" },
 ];
 
-/* ----------------------------------------------------------------
-   HERO KINETIC — floating words + mouse parallax
----------------------------------------------------------------- */
-function HeroKinetic() {
-  const containerRef = useRef(null);
-
-  const WORDS = [
-    ["Contenido",      "8%",   "4%",    "clamp(14px,1.7vw,25px)", "#ffffff", "hk-a", 14, 0,   0.072, 0.09],
-    ["Branding",       "6%",   "60%",   "clamp(11px,1.4vw,20px)", "#ffffff", "hk-b", 11, 1.5, 0.065, 0.08],
-    ["Web",            "34%",  "88%",   "clamp(21px,2.7vw,36px)", "#ffffff", "hk-c", 17, 0.8, 0.068, 0.10],
-    ["Logos",          "130%", "7%",    "clamp(13px,1.5vw,22px)", "#ffffff", "hk-d", 12, 2.2, 0.063, 0.09],
-    ["Reels",          "18%",  "48%",   "clamp(9px,1.1vw,15px)",  "#ffffff", "hk-e", 9,  3.1, 0.028, 0.08],
-    ["Estrategia",     "50%",  "-15%",  "clamp(11px,1.3vw,18px)", "#ffffff", "hk-f", 15, 0.3, 0.058, 0.10],
-    ["Identidad",      "78%",  "62%",   "clamp(13px,1.6vw,24px)", "#ffffff", "hk-b", 13, 1.8, 0.055, 0.09],
-    ["Marca personal", "110%", "70%",   "clamp(9px,1vw,14px)",    "#ffffff", "hk-c", 10, 4.0, 0.038, 0.08],
-    ["SEO",            "4%",   "105%",  "clamp(18px,2.2vw,32px)", "#ffffff", "hk-d", 18, 0.6, 0.075, 0.10],
-    ["Copy",           "84%",  "42%",   "clamp(15px,2vw,28px)",   "#ffffff", "hk-e", 11, 2.7, 0.048, 0.09],
-    ["Video",          "120%", "52%",   "clamp(10px,1.2vw,17px)", "#ffffff", "hk-f", 14, 1.1, 0.022, 0.08],
-    ["Social",         "24%",  "110%",  "clamp(12px,1.4vw,20px)", "#ffffff", "hk-a", 16, 3.5, 0.060, 0.09],
-  ];
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const hero  = container.closest(".hero");
-    const spans = Array.from(container.querySelectorAll(".hk-word"));
-    const speeds = spans.map(el => parseFloat(el.dataset.speed) || 0.04);
-
-    const cur = spans.map(() => ({ x: 0, y: 0 }));
-    const tgt = spans.map(() => ({ x: 0, y: 0 }));
-
-    // En móvil y Safari se reduce/desactiva el parallax
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
-
-    // Safari: oculta palabras más allá de las primeras 3 y baja opacidad
-    if (IS_SAFARI) {
-      spans.forEach((el, i) => {
-        if (i >= 3) {
-          el.style.display = "none";
-        } else {
-          el.style.opacity = "0.05";
-          el.style.animationName = "none"; // sin animación CSS en Safari
-        }
-      });
-    }
-
-    let moveRaf = null;
-    const onMove = (e) => {
-      if (isMobile) return;
-      if (moveRaf !== null) return;
-      moveRaf = requestAnimationFrame(() => {
-        moveRaf = null;
-        if (!hero) return;
-        const r  = hero.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width  / 2);
-        const dy = e.clientY - (r.top  + r.height / 2);
-        spans.forEach((_, i) => {
-          tgt[i].x = dx * speeds[i];
-          tgt[i].y = dy * speeds[i];
-        });
-      });
-    };
-
-    const onLeave = () => {
-      spans.forEach((_, i) => { tgt[i].x = 0; tgt[i].y = 0; });
-    };
-
-    (hero || window).addEventListener("mousemove", onMove, { passive: true });
-    (hero || window).addEventListener("mouseleave", onLeave, { passive: true });
-
-    // IntersectionObserver: pausa el loop RAF cuando el hero sale del viewport
-    let raf = null;
-    let active = false;
-    const lerp = (a, b, t) => a + (b - a) * t;
-    const SMOOTH = 0.075;
-
-    const tick = () => {
-      spans.forEach((el, i) => {
-        cur[i].x = lerp(cur[i].x, tgt[i].x, SMOOTH);
-        cur[i].y = lerp(cur[i].y, tgt[i].y, SMOOTH);
-        el.style.translate = `${cur[i].x.toFixed(2)}px ${cur[i].y.toFixed(2)}px`;
-      });
-      if (active) raf = requestAnimationFrame(tick);
-    };
-
-    const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        if (!active) { active = true; raf = requestAnimationFrame(tick); }
-      } else {
-        active = false;
-        if (raf !== null) { cancelAnimationFrame(raf); raf = null; }
-        if (moveRaf !== null) { cancelAnimationFrame(moveRaf); moveRaf = null; }
-      }
-    }, { threshold: 0 });
-
-    io.observe(hero || container);
-    // Arranca activo (el hero está visible en el primer render)
-    active = true;
-    raf = requestAnimationFrame(tick);
-
-    // will-change solo en spans dentro del viewport
-    const visObs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        entry.target.style.willChange = entry.isIntersecting ? "transform" : "auto";
-      });
-    }, { threshold: 0 });
-    spans.forEach(s => visObs.observe(s));
-
-    return () => {
-      active = false;
-      cancelAnimationFrame(raf);
-      if (moveRaf !== null) cancelAnimationFrame(moveRaf);
-      (hero || window).removeEventListener("mousemove", onMove);
-      (hero || window).removeEventListener("mouseleave", onLeave);
-      io.disconnect();
-      visObs.disconnect();
-    };
-  }, []);
-
-  return (
-    <div className="hero-kinetic" ref={containerRef} aria-hidden="true">
-      {WORDS.map(([text, top, left, fontSize, color, animClass, dur, delay, speed, opacity]) => (
-        <span
-          key={text}
-          className={"hk-word " + animClass}
-          data-speed={speed}
-          style={{
-            top, left, fontSize, color, opacity,
-            animationDuration: dur + "s",
-            animationDelay: "-" + delay + "s",
-            textShadow: `0 0 22px ${color}70, 0 0 44px ${color}30`,
-          }}
-        >
-          {text}
-        </span>
-      ))}
-    </div>
-  );
-}
-
 function GridPortfolio() {
   return (
     <section className="portfolio">
       <div className="container">
         <div className="portfolio-head">
           <div>
-            <FadeUp><span className="eyebrow">Portfolio</span></FadeUp>
             <FadeUp delay={0.05}><h2 style={{marginTop:16}}>Trabajo<br/>reciente.</h2></FadeUp>
           </div>
           <FadeUp delay={0.1}>
@@ -538,97 +232,27 @@ function GridPortfolio() {
 }
 
 function CountStat({ to, suffix = "", label }) {
-  const ref = useRef(null);
-  const [val, setVal] = useState(0);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let started = false, raf, t0 = 0;
-    const DURATION = 1800;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !started) {
-        started = true;
-        const tick = (now) => {
-          if (!t0) t0 = now;
-          const p = Math.min((now - t0) / DURATION, 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          setVal(Math.round(to * eased));
-          if (p < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      }
-    }, { threshold: 0.4 });
-    obs.observe(el);
-    return () => { obs.disconnect(); cancelAnimationFrame(raf); };
-  }, [to]);
   return (
-    <div className="stat" ref={ref}>
-      <span className="stat-num">{val}<span className="suf">{suffix}</span></span>
+    <div className="stat">
+      <span className="stat-num">{to}<span className="suf">{suffix}</span></span>
       <div className="stat-label">{label}</div>
     </div>
   );
 }
 
 function CarouselStat({ items, label }) {
-  const [idx, setIdx] = useState(0);
-  const [visible, setVisible] = useState(true);
-  const timerRef = useRef(null);
-  useEffect(() => {
-    timerRef.current = setInterval(() => {
-      setVisible(false);
-      setTimeout(() => {
-        setIdx(i => (i + 1) % items.length);
-        setVisible(true);
-      }, 300);
-    }, 2000);
-    return () => clearInterval(timerRef.current);
-  }, [items.length]);
   return (
     <div className="stat">
-      <span className="stat-num stat-carousel" style={{ opacity: visible ? 1 : 0, transition: "opacity 0.3s ease" }}>
-        {items[idx]}
-      </span>
+      <span className="stat-num stat-list">{items.join(", ")}</span>
       <div className="stat-label">{label}</div>
     </div>
   );
 }
 
 function TypewriterStat({ words, label }) {
-  const [text, setText] = useState("");
-  const stateRef = useRef({ wordIdx: 0, charIdx: 0, deleting: false });
-  useEffect(() => {
-    let timeout;
-    const WRITE_SPEED = 90, DELETE_SPEED = 55, PAUSE = 1400;
-    const tick = () => {
-      const s = stateRef.current;
-      const word = words[s.wordIdx];
-      if (!s.deleting) {
-        setText(word.slice(0, s.charIdx + 1));
-        s.charIdx++;
-        if (s.charIdx === word.length) {
-          s.deleting = true;
-          timeout = setTimeout(tick, PAUSE);
-          return;
-        }
-        timeout = setTimeout(tick, WRITE_SPEED);
-      } else {
-        setText(word.slice(0, s.charIdx - 1));
-        s.charIdx--;
-        if (s.charIdx === 0) {
-          s.deleting = false;
-          s.wordIdx = (s.wordIdx + 1) % words.length;
-        }
-        timeout = setTimeout(tick, DELETE_SPEED);
-      }
-    };
-    timeout = setTimeout(tick, 600);
-    return () => clearTimeout(timeout);
-  }, []);
   return (
     <div className="stat">
-      <span className="stat-num stat-typewriter">
-        {text}<span className="tw-cursor">|</span>
-      </span>
+      <span className="stat-num stat-list">{words.join(", ")}</span>
       <div className="stat-label">{label}</div>
     </div>
   );
@@ -690,7 +314,7 @@ function HomeContactForm() {
         <div style={{
           display:"flex", alignItems:"center", gap:12,
           padding:"16px 20px", borderRadius:12,
-          background:"rgba(88,187,160,0.12)", border:"1px solid rgba(88,187,160,0.3)",
+          background:"color-mix(in oklab, var(--color-brand-teal) 12%, transparent)", border:"1px solid color-mix(in oklab, var(--color-brand-teal) 30%, transparent)",
           color:"var(--teal)", fontSize:15, fontWeight:500,
         }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M20 6L9 17l-5-5"/></svg>
@@ -702,7 +326,7 @@ function HomeContactForm() {
         <div style={{
           display:"flex", alignItems:"center", gap:12,
           padding:"16px 20px", borderRadius:12,
-          background:"rgba(208,10,95,0.1)", border:"1px solid rgba(208,10,95,0.3)",
+          background:"color-mix(in oklab, var(--color-brand-magenta) 10%, transparent)", border:"1px solid color-mix(in oklab, var(--color-brand-magenta) 30%, transparent)",
           color:"var(--magenta)", fontSize:15, fontWeight:500,
         }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
@@ -757,7 +381,6 @@ function BlogSection() {
       <div className="container">
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:56,gap:24,flexWrap:"wrap"}}>
           <div>
-            <FadeUp><span className="eyebrow">Del blog</span></FadeUp>
             <FadeUp delay={0.05}><h2 style={{marginTop:16}}>Lo que necesitas saber <span className="grad-text">antes de invertir.</span></h2></FadeUp>
           </div>
           <FadeUp delay={0.1}>
@@ -834,38 +457,18 @@ function Home() {
 
       {/* HERO */}
       <section className="hero">
-        <div className="hero-bg-blob a" />
-        <div className="hero-bg-blob b" />
-        <div className="hero-bg-blob c" />
-        <HeroKinetic />
         <div className="container" style={{position:"relative",zIndex:1,width:"100%"}}>
           {/* H1 semántico para SEO — visualmente oculto, legible por Google */}
           <h1 className="sr-only">Agencia de contenido y branding en Santiago, Chile · Somos Bro</h1>
-          <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.7,delay:.1}} className="hero-eyebrow">
-            <span className="eyebrow">Agencia creativa · Santiago, CL</span>
-          </motion.div>
           <RevealHeadline lines={[<span key="l1">Humanizamos</span>, <span key="l2" className="grad-text">marcas.</span>]} delay={0.15} />
-          <motion.p
-            initial={{opacity:0,y:12}}
-            animate={{opacity:1,y:0}}
-            transition={{duration:.7,delay:.85}}
-            style={{maxWidth:"56ch",fontSize:20,marginTop:32,color:"var(--ink-2)"}}
-          >
+          <p className="hero-lede hero-in" style={{"--d":"240ms"}}>
             Creamos contenido para empresas y marcas que quieren comunicar con claridad y autoridad. Desde Santiago para Chile y LATAM.
-          </motion.p>
-          <motion.div
-            className="hero-cta-row"
-            initial={{opacity:0,y:12}}
-            animate={{opacity:1,y:0}}
-            transition={{duration:.7,delay:1.0}}
-          >
+          </p>
+          <div className="hero-cta-row hero-in" style={{"--d":"320ms"}}>
             <Magnetic><a className="btn btn-primary" href="/contacto">Empezar un proyecto<svg className="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg></a></Magnetic>
             <Magnetic><a className="btn btn-ghost" href="/portfolio">Ver el trabajo</a></Magnetic>
-          </motion.div>
-          <motion.div
-            className="hero-meta"
-            initial={{opacity:0}} animate={{opacity:1}} transition={{duration:.8,delay:1.2}}
-          >
+          </div>
+          <div className="hero-meta hero-in" style={{"--d":"400ms"}}>
             <div className="hero-meta-item">
               <span className="hero-meta-label">Para</span>
               <span className="hero-meta-value">Pymes, startups y empresas en Chile que quieren comunicar mejor y crecer.</span>
@@ -874,11 +477,7 @@ function Home() {
               <span className="hero-meta-label">Hablemos</span>
               <span className="hero-meta-value">Agendemos una llamada. Sin costo, sin presión.</span>
             </div>
-            <div className="hero-meta-item" style={{textAlign:"right"}}>
-              <span className="hero-meta-label">Scroll</span>
-              <span className="hero-meta-value">↓</span>
-            </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -895,7 +494,6 @@ function Home() {
         <div className="container">
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"end",marginBottom:64,gap:24,flexWrap:"wrap"}}>
             <div>
-              <FadeUp><span className="eyebrow">Servicios</span></FadeUp>
               <FadeUp delay={0.05}><h2 style={{marginTop:16}}>Lo que <span className="grad-text">hacemos.</span></h2></FadeUp>
             </div>
             <FadeUp delay={0.1}>
@@ -942,7 +540,6 @@ function Home() {
         <div className="container">
           <div className="contact-grid">
             <div>
-              <FadeUp><span className="eyebrow">Contacto</span></FadeUp>
               <FadeUp delay={0.05}><h2 style={{marginTop:16,maxWidth:"14ch"}}>Cuéntanos en qué andas.</h2></FadeUp>
               <FadeUp delay={0.1}>
                 <p style={{maxWidth:"46ch",fontSize:18,marginTop:24}}>Respondemos en menos de 24h. Si el proyecto calza, agendamos un café (presencial o Meet).</p>
@@ -968,7 +565,6 @@ function Home() {
       {/* FAQ — AEO + Schema FAQPage */}
       <section id="preguntas-frecuentes" style={{paddingBottom:80}}>
         <div className="container">
-          <FadeUp><span className="eyebrow">Preguntas frecuentes</span></FadeUp>
           <FadeUp delay={0.05}><h2 style={{marginTop:16,marginBottom:48,maxWidth:"24ch"}}>Todo lo que necesitas saber <span className="grad-text">antes de contactarnos.</span></h2></FadeUp>
           <div style={{maxWidth:720}}>
             {[
