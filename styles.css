@@ -1364,3 +1364,99 @@ footer { padding: 0 0 var(--space-xl); }
 .faq-item p { padding: 0 0 var(--space-lg); max-width: 62ch; font-size: 0.95rem; line-height: 1.7; color: var(--color-ink-2); }
 .faq-item[open] p { animation: faqIn var(--dur-long) var(--ease-out); }
 @keyframes faqIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* =================================================================
+   SERVICIOS — layered service tiles in the head, one band per service
+================================================================= */
+.tone-m { --tone: var(--color-mark-magenta); }
+.tone-y { --tone: var(--color-mark-yellow); }
+.tone-b { --tone: var(--color-mark-blue); }
+.tone-o { --tone: var(--color-mark-orange); }
+.tone-t { --tone: var(--color-mark-teal); }
+
+.services-head-split { display: grid !important; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: var(--space-2xl); align-items: center; }
+.services-head-split h1 { font-size: clamp(52px, 5.6vw, 96px); }
+.svc-stack { position: relative; height: clamp(360px, 34vw, 480px); }
+.svc-tile {
+  position: absolute; width: 40%; aspect-ratio: 5 / 4;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: var(--space-lg); border-radius: var(--radius-card);
+  background: var(--color-paper-2); border: 1px solid color-mix(in oklab, var(--tone) 45%, transparent);
+  color: var(--tone);
+  translate: calc(var(--mx, 0) * var(--depth, 1) * 1px) calc((var(--my, 0) + var(--sy, 0)) * var(--depth, 1) * 1px);
+  rotate: var(--r, 0deg);
+  transition: translate 500ms var(--ease-out);
+}
+.svc-tile svg { width: clamp(32px, 3.4vw, 48px); height: auto; }
+.svc-tile span { font-family: var(--font-display); font-weight: 600; font-size: clamp(15px, 1.3vw, 20px); color: var(--color-ink); letter-spacing: var(--tracking-display); }
+.svc-tile-1 { top: 0;    left: 2%;  --r: -5deg; z-index: 2; }
+.svc-tile-2 { top: 2%;   right: 0;  --r: 4deg;  z-index: 1; }
+.svc-tile-3 { top: 36%;  left: 27%; --r: -1deg; z-index: 4; background: var(--color-paper-3); }
+.svc-tile-4 { bottom: 0; left: 0;   --r: 3deg;  z-index: 3; }
+.svc-tile-5 { bottom: 2%; right: 1%; --r: -4deg; z-index: 2; }
+@media (max-width: 900px) {
+  .services-head-split { grid-template-columns: minmax(0, 1fr); }
+  .svc-stack { height: 340px; }
+  .svc-tile { padding: var(--space-md); width: 46%; aspect-ratio: 4 / 3; }
+  .svc-tile span { font-size: 14px; white-space: nowrap; }
+  .svc-tile-3 { top: 35%; left: 26%; }
+}
+
+.svc-section { position: relative; overflow: hidden; padding: var(--space-3xl) 0; }
+.svc-section .svc-row { border-top: 0; padding: 0; }
+.svc-section .svc-row:last-child { border-bottom: 0; }
+.svc-section .num { color: var(--tone); font-size: clamp(40px, 4vw, 64px); line-height: 1; padding-top: 0; letter-spacing: var(--tracking-display); }
+.svc-section .body li::before { color: var(--tone); }
+.svc-section .svc-row { grid-template-columns: 120px 1fr 1.2fr; }
+.svc-bg-icon {
+  position: absolute; right: -2%; top: 50%; width: clamp(220px, 26vw, 400px); height: auto;
+  color: var(--tone); opacity: 0.1; translate: 0 -50%; pointer-events: none;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .svc-bg-icon { animation: svcDrift linear both; animation-timeline: view(); }
+  }
+}
+@keyframes svcDrift { from { translate: 0 calc(-50% + 90px); rotate: -8deg; } to { translate: 0 calc(-50% - 90px); rotate: 8deg; } }
+@media (max-width: 768px) {
+  .svc-section { padding: var(--space-2xl) 0; }
+  .svc-section .svc-row { grid-template-columns: 1fr; }
+  .svc-bg-icon { width: 200px; right: -12%; top: 30%; }
+}
+
+/* ----- servicios: each row writes itself in as you scroll, then stays ----- */
+.svc-section.will-reveal .num,
+.svc-section.will-reveal h3,
+.svc-section.will-reveal .body p,
+.svc-section.will-reveal .body li {
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+}
+.svc-section.will-reveal .num { transform: translateY(28px); }
+.svc-section.will-reveal h3 { transform: translateY(28px); }
+.svc-section.will-reveal .body p { transform: translateX(40px); }
+.svc-section.will-reveal .body li { transform: translateX(40px); }
+.svc-section.is-in .num,
+.svc-section.is-in h3,
+.svc-section.is-in .body p,
+.svc-section.is-in .body li { opacity: 1; transform: none; }
+.svc-section.is-in h3 { transition-delay: 90ms; }
+.svc-section.is-in .body p { transition-delay: 220ms; }
+.svc-section.is-in .body li { transition-delay: calc(340ms + var(--j, 0) * 90ms); }
+
+/* ----- the closing card lights up once as it arrives, and on hover ----- */
+.cta-card { position: relative; overflow: hidden; transition: border-color 600ms var(--ease-out), background 600ms var(--ease-out); }
+.cta-card::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%;
+  background: linear-gradient(100deg, transparent, color-mix(in oklab, var(--color-ink) 9%, transparent) 45%, color-mix(in oklab, var(--color-accent) 14%, transparent) 55%, transparent);
+  transform: translateX(-120%) skewX(-12deg);
+  pointer-events: none;
+}
+.cta-card.is-in { border-color: color-mix(in oklab, var(--color-accent) 45%, transparent); }
+.cta-card.is-in::after { animation: ctaSweep 1600ms var(--ease-in-out) 250ms 1 both; }
+@keyframes ctaSweepHover { from { transform: translateX(-120%) skewX(-12deg); } to { transform: translateX(320%) skewX(-12deg); } }
+@keyframes ctaSweep { from { transform: translateX(-120%) skewX(-12deg); } to { transform: translateX(320%) skewX(-12deg); } }
+@media (hover: hover) and (pointer: fine) {
+  .cta-card:hover { border-color: var(--color-accent); background: color-mix(in oklab, var(--color-accent) 6%, var(--color-paper-2)); }
+  .cta-card:hover::after { animation: ctaSweepHover 1400ms var(--ease-in-out) 1 both; }
+}
