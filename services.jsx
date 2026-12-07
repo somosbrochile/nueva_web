@@ -78,7 +78,7 @@ function useRevealOnScroll() {
     const targets = document.querySelectorAll(".svc-section, .cta-card");
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+        if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add("is-in"); io.unobserve(e.target); }
       });
     }, { threshold: 0.3, rootMargin: "0px 0px -8% 0px" });
     document.documentElement.classList.add("js-reveal");

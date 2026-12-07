@@ -37,7 +37,7 @@ const PROJECTS = [
     tag:          "Branding · Logo · Sitio Web",
     year:         "2025",
     image:        "assets/portfolio/sitio-web-doctek-ingenieria-antofagasta.png",
-    filter:       "web",
+    filter:       ["web", "branding"],
     scroll:       true,
     scrollDur:    "11s",
   },
@@ -171,12 +171,85 @@ function PlaceholderCard({ p }) {
   );
 }
 
+/* ----------------------------------------------------------------
+   CABECERA — collage de rodajes y miniaturas reales. Cada pieza está a
+   otra profundidad: al bajar (y con el puntero) se separan en capas.
+   Quieto sin JS / reduced-motion.
+---------------------------------------------------------------- */
+const COLLAGE = [
+  { img: "assets/trabajos/miniatura-14.jpg", kind: "video", depth: 0.5 },
+  { img: "assets/trabajos/trabajo-11.jpg",   kind: "photo", depth: 1.1 },
+  { img: "assets/trabajos/trabajo-6.jpg",    kind: "photo", depth: 1.5 },
+  { img: "assets/trabajos/miniatura-13.jpg", kind: "video", depth: 0.8 },
+  { img: "assets/trabajos/trabajo-5.jpg",    kind: "photo", depth: 1.8 },
+  { img: "assets/trabajos/trabajo-2.jpg",    kind: "photo", depth: 1.25 },
+];
+
+function WorkCollage() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0, mx = 0, my = 0, sy = 0;
+    const paint = () => {
+      raf = 0;
+      el.style.setProperty("--mx", mx.toFixed(2));
+      el.style.setProperty("--my", my.toFixed(2));
+      el.style.setProperty("--sy", sy.toFixed(1));
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    const k = window.matchMedia("(max-width: 900px)").matches ? -0.08 : -0.2;
+    const onScroll = () => { sy = Math.min(window.scrollY, 900) * k; queue(); };
+    const onMove = (e) => {
+      mx = (e.clientX / window.innerWidth - 0.5) * 18;
+      my = (e.clientY / window.innerHeight - 0.5) * 18;
+      queue();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) window.addEventListener("pointermove", onMove, { passive: true });
+    onScroll();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointermove", onMove);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+  return (
+    <div className="work-collage" ref={ref} aria-hidden="true">
+      {COLLAGE.map((c, i) => (
+        <figure key={c.img} className={"wc-piece hero-in wc-" + (i + 1) + " wc-" + c.kind} style={{"--depth": c.depth, "--d": `${200 + i * 80}ms`}}>
+          <img src={c.img} alt="" width={c.kind === "video" ? 960 : 640} height={c.kind === "video" ? 540 : 800} loading="eager" decoding="async" />
+          {c.kind === "video" && (
+            <span className="wc-play">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+          )}
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+/* Las tarjetas aparecen al bajar y se quedan (visibles por defecto). */
+function useReveal(selector, deps) {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.documentElement.classList.add("js-reveal");
+    const els = document.querySelectorAll(selector);
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+    }), { threshold: 0.2 });
+    els.forEach((el) => { if (!el.classList.contains("is-in")) { el.classList.add("will-reveal"); io.observe(el); } });
+    return () => io.disconnect();
+  }, deps);
+}
+
 function Portfolio() {
   const [f, setF] = useState("all");
 
   const regularList = f === "all"
     ? PROJECTS
-    : PROJECTS.filter(p => p.filter === f);
+    : PROJECTS.filter(p => [].concat(p.filter).includes(f));
 
   const videoList = f === "all"
     ? VIDEOS
@@ -184,38 +257,39 @@ function Portfolio() {
 
   const showRegular = regularList.length > 0;
   const showVideos  = videoList.length > 0;
+  useReveal(".work-grid .work-item, .video-grid .work-item", [f]);
 
   return (
     <PageTransition>
       <Nav active="/portfolio" />
-      <header className="page-head">
+      <header className="page-head portfolio-head">
         <div className="container" style={{position:"relative",zIndex:1}}>
-          <FadeUp delay={0.05}><h1 style={{marginTop:24}}>Contenido que <span className="hl">convierte.</span></h1></FadeUp>
-          <FadeUp delay={0.12}>
-            <p style={{maxWidth:"58ch",fontSize:20,marginTop:32,color:"var(--ink-2)"}}>
-              Empresas y profesionales de Santiago que apostaron por contenido con estrategia, branding con identidad y sitios web que convierten.
-            </p>
-          </FadeUp>
+          <div className="portfolio-head-grid">
+            <div>
+              <FadeUp delay={0.05}><h1 style={{marginTop:24}}>Contenido que <span className="hl">convierte.</span></h1></FadeUp>
+              <FadeUp delay={0.12}>
+                <p style={{maxWidth:"58ch",fontSize:20,marginTop:32,color:"var(--ink-2)"}}>
+                  Empresas y profesionales de Santiago que apostaron por contenido con estrategia, branding con identidad y sitios web que convierten.
+                </p>
+              </FadeUp>
+            </div>
+            <WorkCollage />
+          </div>
         </div>
       </header>
 
-      <section style={{paddingTop:48}}>
+      <section style={{paddingTop:48}} className="portfolio-work">
         <div className="container">
 
           {/* Filtros */}
           <FadeUp>
-            <div className="row" style={{marginBottom:48,gap:8}}>
+            <div className="row pf-filters" style={{marginBottom:48,gap:8}}>
               {FILTERS.map(([k,label]) => (
                 <button
                   key={k}
                   onClick={() => setF(k)}
-                  className="service-tag"
-                  style={{
-                    border:     f===k ? "1px solid var(--ink)" : "1px solid var(--line-2)",
-                    background: f===k ? "var(--ink)"          : "transparent",
-                    color:      f===k ? "var(--bg)"           : "var(--ink-2)",
-                    padding:"10px 18px", fontSize:13, fontWeight:600,
-                  }}
+                  className={"service-tag pf-filter" + (f === k ? " is-active" : "")}
+                  aria-pressed={f === k}
                 >
                   {label}
                 </button>
@@ -233,26 +307,24 @@ function Portfolio() {
               ))}
             </div>
           )}
-
-          {/* Grid videos — 3 columnas */}
-          {showVideos && (
-            <div style={{marginTop: showRegular ? 64 : 0}}>
-              <FadeUp>
-                <div style={{display:"flex",alignItems:"center",gap:16,marginBottom:32}}>
-                </div>
-              </FadeUp>
-              <div className="video-grid">
-                {videoList.map((p, i) => (
-                  <FadeUp key={p.videoId} delay={i * 0.06}>
-                    <VideoCard p={p} />
-                  </FadeUp>
-                ))}
-              </div>
-            </div>
-          )}
-
+          {!showRegular && !showVideos && <p style={{color:"var(--ink-2)"}}>Pronto sumamos proyectos en esta categoría.</p>}
         </div>
       </section>
+
+      {/* Grid videos — 3 columnas, en banda */}
+      {showVideos && (
+        <section className="band portfolio-videos">
+          <div className="container">
+            <div className="video-grid">
+              {videoList.map((p, i) => (
+                <FadeUp key={p.videoId} delay={i * 0.06}>
+                  <VideoCard p={p} />
+                </FadeUp>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <Footer />
       <CustomCursor />

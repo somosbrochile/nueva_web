@@ -86,7 +86,7 @@ function useReveal(selector) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const els = document.querySelectorAll(selector);
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add("is-in"); io.unobserve(e.target); }
     }), { threshold: 0.35, rootMargin: "0px 0px -6% 0px" });
     document.documentElement.classList.add("js-reveal");
     els.forEach((el) => { el.classList.add("will-reveal"); io.observe(el); });
