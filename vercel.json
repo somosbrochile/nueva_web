@@ -61,6 +61,26 @@
       "permanent": true
     },
     {
+      "source": "/redes-sociales.html",
+      "destination": "/servicios/redes-sociales-para-empresas",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/index.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug.html",
+      "destination": "/blog/:slug",
+      "permanent": true
+    },
+    {
       "source": "/nosotros.html",
       "destination": "/nosotros",
       "permanent": true
