@@ -967,25 +967,22 @@ footer { padding: 0 0 var(--space-xl); }
 
 /* ----- galería masonry ----- */
 .galeria-grid {
-  columns: 3;
-  column-gap: var(--space-md);
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-md); align-items: start;
 }
-@media (max-width: 900px) { .galeria-grid { columns: 2; } }
-@media (max-width: 560px) { .galeria-grid { columns: 1; } }
+/* fila escalonada: las fotos pares bajan un poco */
+.galeria-grid > :nth-child(even) { margin-top: var(--space-xl); }
+@media (max-width: 1100px) { .galeria-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px)  { .galeria-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); } }
 
-/* FadeUp wrapper — break-inside evita que una foto se parta entre columnas */
-.galeria-item-wrap {
-  break-inside: avoid;
-  margin-bottom: var(--space-md);
-  display: block !important; /* override cualquier flex del motion.div */
-}
+.galeria-item-wrap { display: block !important; /* override cualquier flex del motion.div */ }
 
 .galeria-item {
   position: relative;
   border-radius: var(--radius-card);
   overflow: hidden;
- 
   background: var(--bg-2);
+  transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out);
 }
 
 .galeria-img {
@@ -998,7 +995,10 @@ footer { padding: 0 0 var(--space-xl); }
 
 @media (hover: hover) and (pointer: fine) {
     .galeria-item:hover .galeria-overlay { opacity: 1; }
+    /* la foto se levanta hacia quien la mira */
+    .galeria-item:hover { transform: translateY(-12px) scale(1.04); box-shadow: 0 28px 48px -20px var(--color-night); }
 }
+@media (prefers-reduced-motion: reduce) { .galeria-item { transition: none; } .galeria-item:hover { transform: none; } }
 
 .galeria-overlay {
   position: absolute; inset: 0;
@@ -1227,7 +1227,7 @@ footer { padding: 0 0 var(--space-xl); }
     .ring-arc { animation: ringTurn linear both; animation-timeline: --ring; }
   }
 }
-@keyframes ringTurn { from { rotate: calc(var(--k) * -50deg); } to { rotate: calc(var(--k) * 70deg); } }
+@keyframes ringTurn { from { rotate: calc(var(--k) * -75deg); } to { rotate: calc(var(--k) * 100deg); } }
 @media (max-width: 900px) { .brand-ring { width: min(280px, 70vw); justify-self: center; } }
 
 /* ----- colour per service ----- */
@@ -1300,7 +1300,7 @@ footer { padding: 0 0 var(--space-xl); }
 @media (max-width: 768px) { .ticker { font-size: clamp(26px, 7vw, 38px); } }
 
 /* ----- Quiénes somos at night: a living neon city ----- */
-.about-night { --city-h: clamp(170px, 21vw, 300px); position: relative; overflow: hidden; background: var(--color-night); padding-bottom: calc(var(--city-h) + var(--space-xl)); }
+.about-night { --city-h: clamp(170px, 21vw, 300px); position: relative; overflow: clip; /* clip, no hidden: hidden rompe la animación del anillo con el scroll */ background: var(--color-night); padding-bottom: calc(var(--city-h) + var(--space-xl)); }
 .neon-scene { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .neon-city { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: var(--city-h); }
 .nb-line { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: 0.85; }

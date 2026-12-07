@@ -23,12 +23,12 @@ const INSTAGRAM_TOKEN = ""; // 👈 pega tu token aquí
    Sin JS queda la posición inicial; con reduced-motion no gira.
 ---------------------------------------------------------------- */
 const WHEEL_SHOTS = [
-  "assets/galeria/aerocopter-servicios-helicoptero-chile.jpg",
-  "assets/galeria/Doctor-claudio-rojas-ginecologo-antofagasta.jpg",
-  "assets/galeria/Parafernalia-joyas-anillos-plata-artesanales.jpg",
-  "assets/galeria/maquiyogui.paula.albornoz-creacion-contenido-santiago.jpg",
-  "assets/galeria/chris-bannister-tio-wom.jpg",
-  "assets/galeria/Modelo-sesion-fotos-somos-bro.jpg",
+  "assets/trabajos/trabajo-12.jpg",
+  "assets/trabajos/trabajo-4.jpg",
+  "assets/trabajos/trabajo-13.jpg",
+  "assets/trabajos/trabajo-1.jpg",
+  "assets/trabajos/trabajo-8.jpg",
+  "assets/trabajos/trabajo-9.jpg",
 ];
 
 function wheelStyle(i, spin, n) {
@@ -118,7 +118,7 @@ function HeroWheel() {
           const st = wheelStyle(i, 0, n);
           return (
             <figure key={src} className="hw-card" ref={(r) => (items.current[i] = r)} style={{transform: st.transform, opacity: st.opacity, zIndex: st.zIndex}}>
-              <img src={src} alt="" width="1080" height="1080" loading={i < 2 || i > n - 2 ? "eager" : "lazy"} decoding="async" />
+              <img src={src} alt="" width="640" height="800" loading={i < 2 || i > n - 2 ? "eager" : "lazy"} decoding="async" />
               <span className="hw-shade" style={{opacity: st.shade}} />
             </figure>
           );
