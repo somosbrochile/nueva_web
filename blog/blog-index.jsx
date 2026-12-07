@@ -1,8 +1,52 @@
-import React, { useState } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import ReactDOM from 'react-dom/client'
 import { CustomCursor, Nav, Footer, PageTransition, FadeUp } from '../site.jsx'
 import { articles, categories } from '../blog-data.js'
 import '../styles.css'
+
+/* ----------------------------------------------------------------
+   CABECERA — las portadas de los últimos artículos en abanico.
+   Al bajar el abanico se abre (y sigue al puntero en escritorio).
+   Quieto sin JS / reduced-motion.
+---------------------------------------------------------------- */
+function CoverFan({ covers }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0, p = 0, mx = 0, my = 0;
+    const paint = () => {
+      raf = 0;
+      el.style.setProperty('--p', p.toFixed(3));
+      el.style.setProperty('--mx', mx.toFixed(2));
+      el.style.setProperty('--my', my.toFixed(2));
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    const onScroll = () => { p = Math.min(window.scrollY / 520, 1); queue(); };
+    const onMove = (e) => {
+      mx = (e.clientX / window.innerWidth - 0.5) * 16;
+      my = (e.clientY / window.innerHeight - 0.5) * 16;
+      queue();
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) window.addEventListener('pointermove', onMove, { passive: true });
+    onScroll();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('pointermove', onMove);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+  return (
+    <div className="cover-fan" ref={ref} aria-hidden="true">
+      {covers.map((src, i) => (
+        <figure key={src} className={'cf-card hero-in cf-' + (i + 1)} style={{ '--d': `${220 + i * 90}ms` }}>
+          <img src={src} alt="" width="1280" height="720" loading="eager" decoding="async" />
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 function BlogIndex() {
   const [activeCategory, setActiveCategory] = useState('Todos');
@@ -18,6 +62,8 @@ function BlogIndex() {
 
       <header className="page-head">
         <div className="container">
+          <div className="blog-head-grid">
+          <div>
           <FadeUp delay={0.05}>
             <h1 style={{ marginTop: 24, maxWidth: '18ch' }}>
               Ideas que generan <span className="hl">resultados.</span>
@@ -28,6 +74,9 @@ function BlogIndex() {
               Marketing digital, branding, diseño web y marca personal para empresas en Santiago y Chile.
             </p>
           </FadeUp>
+          </div>
+          <CoverFan covers={articles.filter(a => a.image).slice(0, 3).map(a => a.image)} />
+          </div>
         </div>
       </header>
 
@@ -73,13 +122,11 @@ function BlogIndex() {
                 <FadeUp key={article.slug} delay={i * 0.06}>
                   <a
                     href={`/blog/${article.slug}`}
+                    className="blog-card-link"
                     style={{ textDecoration: 'none', display: 'block', height: '100%' }}
                   >
-                    <article style={{
-                      border: '1px solid var(--line)',
+                    <article className="blog-card" style={{
                       borderRadius: 16,
-                      background: 'var(--bg-2)',
-                      transition: 'border-color 200ms',
                       height: '100%',
                       overflow: 'hidden',
                       display: 'flex',

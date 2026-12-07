@@ -1555,3 +1555,66 @@ footer { padding: 0 0 var(--space-xl); }
   }
 }
 @keyframes colDrift { from { translate: 0 60px; } to { translate: 0 -60px; } }
+
+/* =================================================================
+   BLOG — fan of covers in the head, floating cards, CTAs mid-article
+================================================================= */
+.blog-head-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: center; }
+.cover-fan { position: relative; aspect-ratio: 4 / 3; width: 100%; max-width: 560px; justify-self: end; }
+.blog-head-grid h1 { font-size: clamp(44px, 5.6vw, 92px); }
+.cf-card {
+  position: absolute; left: 18%; top: 30%; width: 64%; aspect-ratio: 16 / 9; margin: 0;
+  overflow: hidden; border-radius: var(--radius-card);
+  border: 1px solid var(--color-rule-2); background: var(--color-paper-2);
+  box-shadow: 0 28px 56px -28px var(--color-night);
+  transform-origin: 50% 110%;
+  /* --p: 0 → 1 mientras bajas; el abanico, ya abierto, se abre más */
+  rotate: calc(var(--fan) * (0.6 + var(--p, 0) * 0.6));
+  translate: calc(var(--spread) * (0.55 + var(--p, 0) * 0.6) + var(--mx, 0) * var(--depth) * 1px) calc(var(--lift) * (0.5 + var(--p, 0) * 0.7) + var(--my, 0) * var(--depth) * 1px);
+  will-change: translate, rotate;
+}
+.cf-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cf-1 { --fan: 0deg;    --spread: 0%;   --lift: -14%; --depth: 1.2; z-index: 3; }
+.cf-2 { --fan: -13deg;  --spread: -22%; --lift: 8%;   --depth: 0.6; z-index: 1; }
+.cf-3 { --fan: 13deg;   --spread: 22%;  --lift: 8%;   --depth: 0.9; z-index: 2; }
+@media (max-width: 900px) {
+  .blog-head-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .cover-fan { justify-self: center; max-width: 440px; }
+}
+
+.blog-card-link { transition: translate 450ms var(--ease-out); border-radius: 16px; }
+.blog-card { border: 1px solid var(--line); background: var(--bg-2); transition: border-color 450ms var(--ease-out), box-shadow 450ms var(--ease-out); }
+.blog-card img { transition: scale 700ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .blog-card-link:hover { translate: 0 -10px; }
+  .blog-card-link:hover .blog-card { border-color: var(--color-accent); box-shadow: 0 30px 50px -26px var(--color-night); }
+  .blog-card-link:hover .blog-card img { scale: 1.04; }
+}
+.blog-card-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .blog-card-link, .blog-card img { transition: none; }
+  .blog-card-link:hover { translate: none; }
+}
+
+.mid-cta {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md) var(--space-lg); align-items: start;
+  margin: var(--space-2xl) 0; padding: var(--space-xl);
+  border-radius: var(--radius-card); background: var(--color-band-2);
+  border: 1px solid var(--color-band-rule); border-left: 4px solid var(--tone);
+}
+.mid-cta-icon { width: 40px; height: 40px; color: var(--tone); }
+.mid-cta-body p { margin: 0; }
+.article-prose .mid-cta-title { font-family: var(--font-h); font-size: clamp(20px, 2.2vw, 26px); line-height: 1.15; color: var(--color-ink); }
+.article-prose .mid-cta-text { margin-top: var(--space-xs); font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.mid-cta-btn { grid-column: 2; justify-self: start; text-decoration: none; }
+@media (max-width: 560px) {
+  .mid-cta { grid-template-columns: minmax(0, 1fr); padding: var(--space-lg); }
+  .mid-cta-btn { grid-column: 1; }
+}
+/* el botón del CTA no hereda el estilo de enlace del texto del artículo */
+.article-prose a.mid-cta-btn, .article-prose a.mid-cta-btn:hover { color: var(--color-accent-ink); text-decoration: none; }
+/* FAQ de los artículos: mismo acordeón que el home */
+.article-prose .article-faq summary h3 { margin: 0; font-size: clamp(17px, 1.6vw, 19px); color: var(--color-ink); }
+.article-prose .article-faq p { margin: 0; font-size: 17px; }
+.article-prose h2 + .article-faq { margin-top: var(--space-lg); }
+.article-prose .article-faq + :not(.article-faq) { margin-top: var(--space-2xl); }

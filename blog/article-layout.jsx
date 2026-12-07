@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { Children } from 'react'
 import { CustomCursor, Nav, Footer, PageTransition, FadeUp, Magnetic } from '../site.jsx'
 import '../styles.css'
 
@@ -33,6 +33,107 @@ export function Figure({ src, alt = '', caption }) {
       </figure>
     </FadeUp>
   );
+}
+
+/* ------------------------------------------------------------------
+   CTAs DENTRO DEL ARTÍCULO
+   Se intercalan solos antes de un subtítulo (h2), a un tercio y a dos
+   tercios del texto. El primero va según el tema del artículo.
+   No usan encabezados, para no tocar la estructura de títulos (SEO).
+   ------------------------------------------------------------------ */
+const MID_CTAS = {
+  auditoria: {
+    tone: 'b',
+    title: '¿Tu sitio no está trayendo clientes?',
+    text: 'Agenda una auditoría de tu sitio web: revisamos velocidad, SEO y conversión, y te decimos qué arreglar primero.',
+    href: '/servicios/diagnostico-digital-pymes',
+    btn: 'Agendar auditoría',
+    icon: <><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/></>,
+  },
+  packs: {
+    tone: 'm',
+    title: 'Contenido constante sin hacerlo tú',
+    text: 'Aprovecha nuestros packs de contenido para emprendedores: estrategia, diseño y publicación cada mes, desde un plan inicial.',
+    href: '/servicios/redes-sociales-para-empresas#planes',
+    btn: 'Ver packs de contenido',
+    icon: <><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5v5l4.2-2.5z"/><path d="M8 21h8M12 17v4"/></>,
+  },
+  agendar: {
+    tone: 'y',
+    title: '¿Lo conversamos 20 minutos?',
+    text: 'Agenda una llamada sin costo y te decimos cómo aplicar esto en tu marca, con propuesta en menos de 24 horas.',
+    href: '/contacto',
+    btn: 'Agendar llamada',
+    icon: <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></>,
+  },
+};
+
+const CTA_ORDER = {
+  'SEO':               ['auditoria', 'agendar'],
+  'Diseño Web':        ['auditoria', 'packs'],
+  'Marca Personal':    ['packs', 'agendar'],
+  'Branding':          ['agendar', 'packs'],
+  'Marketing Digital': ['packs', 'auditoria'],
+};
+
+function MidCta({ kind }) {
+  const c = MID_CTAS[kind];
+  return (
+    <aside className={'mid-cta tone-' + c.tone}>
+      <svg className="mid-cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{c.icon}</svg>
+      <div className="mid-cta-body">
+        <p className="mid-cta-title">{c.title}</p>
+        <p className="mid-cta-text">{c.text}</p>
+      </div>
+      <a className="btn btn-primary mid-cta-btn" href={c.href}>
+        {c.btn}
+        <svg className="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </aside>
+  );
+}
+
+function withMidCtas(children, category) {
+  const kids = Children.toArray(children);
+  const h2s = kids.map((k, i) => (k && k.type === 'h2' ? i : -1)).filter((i) => i > 0);
+  if (h2s.length < 2) return kids;
+  const order = CTA_ORDER[category] || ['agendar', 'auditoria'];
+  const spots = [h2s[Math.floor(h2s.length / 3)], h2s[Math.floor((h2s.length * 2) / 3)]];
+  const out = [];
+  kids.forEach((k, i) => {
+    const n = spots.indexOf(i);
+    if (n !== -1 && (n === 0 || spots[0] !== spots[1])) out.push(<MidCta key={'cta-' + n} kind={order[n]} />);
+    out.push(k);
+  });
+  return out;
+}
+
+/* ------------------------------------------------------------------
+   FAQ EN ACORDEÓN
+   Después del h2 "Preguntas frecuentes…", cada h3 + su respuesta se
+   envuelve en <details>. El texto queda igual y en el HTML (el schema
+   FAQPage del .html no cambia); solo se pliega.
+   ------------------------------------------------------------------ */
+const textOf = (node) => (typeof node === 'string' ? node : Children.toArray(node?.props?.children).map(textOf).join(''));
+
+function withFaqAccordion(kids) {
+  const start = kids.findIndex((k) => k && k.type === 'h2' && /^preguntas frecuentes/i.test(textOf(k).trim()));
+  if (start === -1) return kids;
+  const out = kids.slice(0, start + 1);
+  let i = start + 1, n = 0;
+  while (i < kids.length && kids[i] && kids[i].type === 'h3') {
+    const q = kids[i];
+    const answer = [];
+    i++;
+    while (i < kids.length && kids[i] && ['p', 'ul', 'ol'].includes(kids[i].type)) { answer.push(kids[i]); i++; }
+    out.push(
+      <details key={'faq-' + n++} className="faq-item article-faq">
+        <summary><h3>{q.props.children}</h3><span className="faq-icon" aria-hidden="true" /></summary>
+        {answer}
+      </details>
+    );
+  }
+  return out.concat(kids.slice(i));
 }
 
 export function Article({ meta, children }) {
@@ -87,7 +188,7 @@ export function Article({ meta, children }) {
         {/* CUERPO */}
         <div className="container article-container">
           <div className="article-prose">
-            {children}
+            {withFaqAccordion(withMidCtas(children, meta.category))}
           </div>
 
           {/* CTA final (genérico, sirve para cualquier artículo) */}
