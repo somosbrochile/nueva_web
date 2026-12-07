@@ -163,11 +163,12 @@ export function Nav({ active }) {
 export function Footer() {
   return (
     <footer>
+      <div className="footer-band">
       <div className="container">
         <div className="footer-top">
           <FadeUp>
             <div className="footer-cta">
-              ¿Listos para <span className="grad-text">crear</span>?
+              ¿Listos para <span className="hl">crear</span>?
             </div>
             <div className="row" style={{marginTop:32}}>
               <Magnetic><a className="btn btn-primary" href="/contacto">Empezar un proyecto<svg className="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg></a></Magnetic>
@@ -197,6 +198,9 @@ export function Footer() {
             </div>
           </div>
         </div>
+      </div>
+      </div>
+      <div className="container">
         <div className="footer-bot">
           <span>© 2026 Somos Bro · Santiago, CL</span>
           <span>Construimos marcas digitales desde Santiago · Chile y LATAM</span>
@@ -222,7 +226,7 @@ export function Marquee({ items }) {
     <div className="marquee">
       <div className="marquee-track">
         {doubled.map((it, i) => (
-          <span key={i} className="marquee-item">
+          <span key={i} className={"marquee-item mq-" + (i % 4)}>
             <span>{it.text}</span>
             <span className={"dot " + it.dot}></span>
           </span>

@@ -79,7 +79,7 @@ function About() {
       <Nav active="/nosotros" />
       <header className="page-head">
         <div className="container">
-          <FadeUp delay={0.05}><h1 style={{marginTop:24,maxWidth:"15ch"}}>Agencia creativa. <span className="grad-text">Foco en resultados.</span></h1></FadeUp>
+          <FadeUp delay={0.05}><h1 style={{marginTop:24,maxWidth:"15ch"}}>Agencia creativa. Foco en <span className="hl">resultados.</span></h1></FadeUp>
           <FadeUp delay={0.12}>
             <p style={{maxWidth:"60ch",fontSize:20,marginTop:32,color:"var(--ink-2)"}}>
               Somos una agencia creativa con base en Santiago, Chile. Trabajamos con empresas y marcas que quieren comunicar mejor — con contenido que genera autoridad, identidades que se recuerdan y sitios web que convierten. Sin rodeos, sin relleno. Solo trabajo bien hecho.
@@ -95,7 +95,7 @@ function About() {
             <div>
               <FadeUp delay={0.05}>
                 <h2 style={{marginTop:16,maxWidth:"14ch"}}>
-                  Así trabajamos <span className="grad-text">tu marca.</span>
+                  Así trabajamos tu <span className="hl hl-m">marca.</span>
                 </h2>
               </FadeUp>
             </div>

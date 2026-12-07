@@ -89,7 +89,7 @@ function Contact() {
       <Nav active="/contacto" />
       <header className="page-head">
         <div className="container">
-          <FadeUp delay={0.05}><h1 style={{marginTop:24,maxWidth:"14ch"}}>Tu proyecto <span className="grad-text">empieza aquí.</span></h1></FadeUp>
+          <FadeUp delay={0.05}><h1 style={{marginTop:24,maxWidth:"14ch"}}>Tu proyecto empieza <span className="hl">aquí.</span></h1></FadeUp>
           <FadeUp delay={0.12}>
             <p style={{maxWidth:"58ch",fontSize:20,marginTop:32,color:"var(--ink-2)"}}>
               Cuéntanos qué proyecto tienes. Respondemos en menos de 24h y agendamos una llamada sin costo.

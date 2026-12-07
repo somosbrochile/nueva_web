@@ -146,12 +146,17 @@ function PlaceholderCard({ p }) {
     >
       <div className="work-thumb" style={p.image ? {} : {background: p.color}}>
         {p.image
-          ? <img
-              src={p.image}
-              alt={p.brand}
-              loading="lazy"
-              className={p.scroll ? "work-scroll-img" : "work-thumb-img"}
-            />
+          ? <picture>
+              {/* copia liviana (900px JPG); el PNG original queda como respaldo y para el schema */}
+              <source srcSet={p.image.replace(/\.png$/, ".jpg")} type="image/jpeg" />
+              <img
+                src={p.image}
+                alt={p.brand}
+                loading="lazy"
+                decoding="async"
+                className={p.scroll ? "work-scroll-img" : "work-thumb-img"}
+              />
+            </picture>
           : <div className="ph">{p.initial}</div>
         }
       </div>
@@ -185,7 +190,7 @@ function Portfolio() {
       <Nav active="/portfolio" />
       <header className="page-head">
         <div className="container" style={{position:"relative",zIndex:1}}>
-          <FadeUp delay={0.05}><h1 style={{marginTop:24}}>Contenido que <span className="grad-text">convierte.</span></h1></FadeUp>
+          <FadeUp delay={0.05}><h1 style={{marginTop:24}}>Contenido que <span className="hl">convierte.</span></h1></FadeUp>
           <FadeUp delay={0.12}>
             <p style={{maxWidth:"58ch",fontSize:20,marginTop:32,color:"var(--ink-2)"}}>
               Empresas y profesionales de Santiago que apostaron por contenido con estrategia, branding con identidad y sitios web que convierten.

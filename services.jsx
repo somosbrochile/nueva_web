@@ -31,7 +31,7 @@ function Services() {
           <div className="services-head-split">
             {/* Texto izquierda */}
             <div>
-              <FadeUp delay={0.05}><h1 style={{marginTop:24,maxWidth:"14ch"}}>Cinco especialidades. <span className="grad-text">Un equipo.</span></h1></FadeUp>
+              <FadeUp delay={0.05}><h1 style={{marginTop:24,maxWidth:"14ch"}}>Cinco especialidades. Un <span className="hl">equipo.</span></h1></FadeUp>
               <FadeUp delay={0.12}>
                 <p style={{maxWidth:"52ch",fontSize:20,marginTop:32,color:"var(--ink-2)"}}>
                   Tu cliente decide si confía en ti antes de leer una sola palabra. El contenido, el diseño y la marca lo dicen todo en segundos.
@@ -64,7 +64,7 @@ function Services() {
           <FadeUp>
             <div className="glass" style={{padding:"56px 48px",display:"flex",justifyContent:"space-between",alignItems:"center",gap:32,flexWrap:"wrap"}}>
               <div>
-                <h2 style={{fontSize:"clamp(28px,3.5vw,44px)",maxWidth:"16ch"}}>¿Listos para empezar?</h2>
+                <h2 style={{fontSize:"clamp(28px,3.5vw,44px)",maxWidth:"16ch"}}>¿Listos para <span className="hl">empezar?</span></h2>
                 <p style={{marginTop:12,maxWidth:"42ch"}}>Te respondemos en menos de 24h con propuesta y costos.</p>
               </div>
               <Magnetic>

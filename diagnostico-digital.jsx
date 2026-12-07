@@ -35,7 +35,7 @@ const PLANS = [
       'Auditoría visual de tus redes sociales (Instagram y LinkedIn)',
       'Reporte PDF en 48 horas con "victorias rápidas": lo que puedes arreglar hoy',
     ],
-    cta: 'Contratar Diagnóstico Esencial',
+    cta: 'Contratar Esencial',
   },
   {
     id: 'auditoria',
@@ -53,7 +53,7 @@ const PLANS = [
       'Revisión de tus campañas en Meta Ads y Google Ads, si las tienes',
       'Reporte PDF en 5 días hábiles con un plan de acción a 30 y 60 días',
     ],
-    cta: 'Contratar Auditoría Estratégica',
+    cta: 'Contratar Auditoría',
   },
 ];
 
@@ -125,7 +125,7 @@ function Diagnostico() {
       <header className="page-head dx-head">
         <div className="container">
           <FadeUp delay={0.05}>
-            <h1 style={{marginTop:24}}>¿Tu empresa se&nbsp;ve<br /><span className="grad-text">como lo que vale?</span></h1>
+            <h1 style={{marginTop:24}}>¿Tu empresa se&nbsp;ve<br />como lo que <span className="hl">vale?</span></h1>
           </FadeUp>
           <FadeUp delay={0.12}>
             <p className="dx-sub">
@@ -159,7 +159,7 @@ function Diagnostico() {
       <section id="planes">
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp delay={0.05}><h2>Dos niveles de <span className="grad-text">diagnóstico</span></h2></FadeUp>
+            <FadeUp delay={0.05}><h2>Dos niveles de <span className="hl">diagnóstico</span></h2></FadeUp>
             <FadeUp delay={0.1}>
               <p>
                 Una auditoría de presencia digital para empresas en Chile. Elige según la etapa de tu
@@ -187,7 +187,7 @@ function Diagnostico() {
       <section id="como-funciona" style={{paddingTop:0}}>
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp delay={0.05}><h2>Cómo funciona el <span className="grad-text">diagnóstico</span></h2></FadeUp>
+            <FadeUp delay={0.05}><h2>Cómo funciona el <span className="hl hl-m">diagnóstico</span></h2></FadeUp>
             <FadeUp delay={0.1}>
               <p>Tres pasos. Sin formularios largos, sin propuestas genéricas, sin presión de venta.</p>
             </FadeUp>
@@ -209,7 +209,7 @@ function Diagnostico() {
       <section id="para-quien" style={{paddingTop:0}}>
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp delay={0.05}><h2>Está hecho para <span style={{whiteSpace:"nowrap"}}>ti <span className="grad-text">si…</span></span></h2></FadeUp>
+            <FadeUp delay={0.05}><h2>Está hecho para <span style={{whiteSpace:"nowrap"}}><span className="hl hl-y">ti</span> si…</span></h2></FadeUp>
           </div>
 
           <div className="dx-who">
@@ -232,17 +232,17 @@ function Diagnostico() {
           <FadeUp>
             <div className="glass dx-cta">
               <div className="dx-cta-glow" />
-              <h2>Elige tu <span className="grad-text">diagnóstico</span></h2>
+              <h2>Elige tu <span className="hl">diagnóstico</span></h2>
               <p>
                 Contratas, te contactamos en menos de 24 horas para agendar y en la sesión
                 revisamos tu caso. Presencial en Santiago o por Google Meet.
               </p>
               <div className="row">
                 <Magnetic>
-                  <a className="btn btn-ghost" href={payHref('esencial')} {...(isExternal('esencial') ? { target: "_blank", rel: "noreferrer" } : {})}>Esencial · $89.000 + IVA</a>
+                  <a className="btn btn-ghost" href={payHref('esencial')} {...(isExternal('esencial') ? { target: "_blank", rel: "noreferrer" } : {})}>Esencial · $89.000</a>
                 </Magnetic>
                 <Magnetic>
-                  <a className="btn btn-primary" href={payHref('auditoria')} {...(isExternal('auditoria') ? { target: "_blank", rel: "noreferrer" } : {})}>Auditoría Estratégica · $220.000 + IVA <Arrow /></a>
+                  <a className="btn btn-primary" href={payHref('auditoria')} {...(isExternal('auditoria') ? { target: "_blank", rel: "noreferrer" } : {})}>Auditoría · $220.000 <Arrow /></a>
                 </Magnetic>
               </div>
             </div>
@@ -254,7 +254,7 @@ function Diagnostico() {
       <section id="preguntas-frecuentes" style={{paddingTop:0}}>
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp delay={0.05}><h2>Preguntas <span className="grad-text">frecuentes</span></h2></FadeUp>
+            <FadeUp delay={0.05}><h2>Preguntas <span className="hl hl-b">frecuentes</span></h2></FadeUp>
           </div>
           <FadeUp>
             <div className="dx-faq">

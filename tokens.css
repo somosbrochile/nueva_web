@@ -22,4 +22,10 @@
   --font-display: "Clash Display", ui-sans-serif, system-ui, sans-serif; --font-body: "Switzer", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 16px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.02em;
+  /* the second band: deep brand purple, alternating with paper */
+  --color-band: oklch(23% 0.072 326); --color-band-2: oklch(27.5% 0.085 326); --color-band-3: oklch(31% 0.095 326);
+  --color-band-muted: oklch(80% 0.035 320); --color-band-rule: oklch(97% 0.006 313 / 0.14); --color-band-rule-2: oklch(97% 0.006 313 / 0.26);
+  --color-night: oklch(11.5% 0.03 285);
+  /* brand colours lifted for text and marks on dark grounds */
+  --color-mark-magenta: oklch(68% 0.19 6); --color-mark-yellow: oklch(82% 0.16 80); --color-mark-blue: oklch(72% 0.12 240); --color-mark-orange: var(--color-accent); --color-mark-teal: oklch(78% 0.11 173);
 }

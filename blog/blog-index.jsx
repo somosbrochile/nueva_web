@@ -20,7 +20,7 @@ function BlogIndex() {
         <div className="container">
           <FadeUp delay={0.05}>
             <h1 style={{ marginTop: 24, maxWidth: '18ch' }}>
-              Ideas que <span className="grad-text">generan resultados.</span>
+              Ideas que generan <span className="hl">resultados.</span>
             </h1>
           </FadeUp>
           <FadeUp delay={0.12}>

@@ -138,7 +138,7 @@ function RedesSociales() {
       <header className="page-head dx-head">
         <div className="container">
           <FadeUp delay={0.05}>
-            <h1 style={{marginTop:24}}>Contenido que trabaja<br /><span className="grad-text">mientras tú trabajas.</span></h1>
+            <h1 style={{marginTop:24}}>Contenido que trabaja<br />mientras tú <span className="hl">trabajas.</span></h1>
           </FadeUp>
           <FadeUp delay={0.12}>
             <p className="dx-sub">
@@ -171,7 +171,7 @@ function RedesSociales() {
       <section id="que-incluye">
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp delay={0.05}><h2>Un equipo completo, <span className="grad-text">por una fracción</span> del costo</h2></FadeUp>
+            <FadeUp delay={0.05}><h2>Un equipo completo, por una <span className="hl hl-m">fracción</span> del costo</h2></FadeUp>
             <FadeUp delay={0.1}>
               <p>
                 Estrategia, diseño, copywriting, publicación y análisis. Todo lo que necesitas para
@@ -198,7 +198,7 @@ function RedesSociales() {
       <section id="planes" style={{paddingTop:0}}>
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp delay={0.05}><h2>Tres niveles de <span className="grad-text">gestión</span></h2></FadeUp>
+            <FadeUp delay={0.05}><h2>Tres niveles de <span className="hl">gestión</span></h2></FadeUp>
             <FadeUp delay={0.1}>
               <p>
                 Elige según la etapa de tu negocio. Todos los planes incluyen estrategia, diseño y
@@ -226,7 +226,7 @@ function RedesSociales() {
       <section id="como-funciona" style={{paddingTop:0}}>
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp delay={0.05}><h2>Cómo gestionamos <span className="grad-text">tus redes</span></h2></FadeUp>
+            <FadeUp delay={0.05}><h2>Cómo gestionamos tus <span className="hl hl-b">redes</span></h2></FadeUp>
             <FadeUp delay={0.1}>
               <p>Cuatro pasos. Tú apruebas, nosotros ejecutamos. Sin sorpresas, sin contenido genérico.</p>
             </FadeUp>
@@ -248,7 +248,7 @@ function RedesSociales() {
       <section id="para-quien" style={{paddingTop:0}}>
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp delay={0.05}><h2>Es para ti <span className="grad-text">si…</span></h2></FadeUp>
+            <FadeUp delay={0.05}><h2>Es para <span className="hl hl-y">ti</span> si…</h2></FadeUp>
           </div>
 
           <div className="dx-who">
@@ -271,7 +271,7 @@ function RedesSociales() {
           <FadeUp>
             <div className="glass dx-cta">
               <div className="dx-cta-glow" />
-              <h2>¿Listo para hacer <span className="grad-text">redes que venden?</span></h2>
+              <h2>¿Listo para hacer redes que <span className="hl">venden?</span></h2>
               <p>
                 Cuéntanos sobre tu empresa y te preparamos una propuesta en menos de 48 horas.
                 Sin compromiso, sin formularios kilométricos.
@@ -293,7 +293,7 @@ function RedesSociales() {
       <section id="preguntas-frecuentes" style={{paddingTop:0}}>
         <div className="container">
           <div className="dx-section-head">
-            <FadeUp delay={0.05}><h2>Preguntas <span className="grad-text">frecuentes</span></h2></FadeUp>
+            <FadeUp delay={0.05}><h2>Preguntas <span className="hl hl-b">frecuentes</span></h2></FadeUp>
           </div>
           <FadeUp>
             <div className="dx-faq">
