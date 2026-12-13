@@ -118,7 +118,7 @@ function HeroWheel() {
           const st = wheelStyle(i, 0, n);
           return (
             <figure key={src} className="hw-card" ref={(r) => (items.current[i] = r)} style={{transform: st.transform, opacity: st.opacity, zIndex: st.zIndex}}>
-              <img src={src} alt="" width="640" height="800" loading={i < 2 || i > n - 2 ? "eager" : "lazy"} decoding="async" />
+              <img src={src} alt="" width="640" height="800" loading={i < 2 || i > n - 2 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} decoding={i === 0 ? "sync" : "async"} />
               <span className="hw-shade" style={{opacity: st.shade}} />
             </figure>
           );
@@ -424,7 +424,7 @@ function HomeContactForm() {
       <div className="field"><label>Tu nombre</label><input name="nombre" type="text" placeholder="Cómo te llamas" required/></div>
       <div className="field"><label>Email</label><input name="email" type="email" placeholder="tu@correo.cl" required/></div>
       <div className="field"><label>Servicio</label>
-        <select name="servicio" defaultValue=""><option value="" disabled>¿Qué buscas?</option><option>Diagnóstico digital</option><option>Estrategia de contenido</option><option>Producción audiovisual</option><option>Social media</option><option>Diseño web</option><option>Todo el paquete</option></select>
+        <select name="servicio" defaultValue="" aria-label="¿Qué servicio buscas?"><option value="" disabled>¿Qué buscas?</option><option>Diagnóstico digital</option><option>Estrategia de contenido</option><option>Producción audiovisual</option><option>Social media</option><option>Diseño web</option><option>Todo el paquete</option></select>
       </div>
       <div className="field"><label>Cuéntanos</label><textarea name="mensaje" placeholder="Cuéntanos dónde estás y a dónde quieres llegar." rows="3"></textarea></div>
 
@@ -576,11 +576,9 @@ function Home() {
       {/* HERO */}
       <section className="hero">
         <div className="container" style={{position:"relative",zIndex:1,width:"100%"}}>
-          {/* H1 semántico para SEO — visualmente oculto, legible por Google */}
-          <h1 className="sr-only">Agencia de contenido y branding en Santiago, Chile · Somos Bro</h1>
           <div className="hero-grid">
             <div className="hero-copy">
-              <RevealHeadline lines={[<span key="l1">Humanizamos</span>, <span key="l2" className="hl">marcas.</span>]} delay={0.15} />
+              <RevealHeadline srPrefix="Agencia de contenido y branding en Santiago, Chile · Somos Bro: " lines={[<span key="l1">Humanizamos</span>, <span key="l2" className="hl">marcas.</span>]} delay={0.15} />
               <p className="hero-lede hero-in" style={{"--d":"240ms"}}>
                 Creamos contenido para empresas y marcas que quieren comunicar con claridad y autoridad. Desde Santiago para Chile y LATAM.
               </p>

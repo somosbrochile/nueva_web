@@ -18,7 +18,8 @@
 @import url("./base.css");
 
 @keyframes pageEnter { from { opacity: 0; } to { opacity: 1; } }
-.page-enter { animation: pageEnter var(--dur-short) var(--ease-out) both; }
+/* Sin fade de opacidad a nivel página: un wrapper en opacity:0 anula el LCP (PageSpeed: NO_LCP) */
+.page-enter { animation: none; }
 
 /* Aliases: the legacy names point at the Hallmark roles in tokens.css */
 :root {
@@ -275,7 +276,7 @@ section { padding: 160px 0; position: relative; }
 .reveal-line-inner { display: inline-block; animation: lineUp var(--dur-long) var(--ease-out) var(--d, 0ms) both; }
 @keyframes lineUp { from { transform: translateY(100%); } to { transform: none; } }
 .hero-in { animation: heroIn var(--dur-long) var(--ease-out) var(--d, 0ms) both; }
-@keyframes heroIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes heroIn { from { transform: translateY(8px); } to { transform: none; } }
 .hero-lede { max-width: 56ch; font-size: var(--text-lead); margin-top: 32px; color: var(--color-ink-2); }
 
 
@@ -562,7 +563,7 @@ footer { padding: 0 0 var(--space-xl); }
 .footer-top { display: flex; justify-content: space-between; gap: 56px; flex-wrap: wrap; align-items: start; }
 .footer-cta { font-family: var(--font-h); font-weight: 600; font-size: clamp(48px,6vw,96px); line-height: 1; letter-spacing: var(--tracking-display); max-width: 12ch; }
 .footer-cols { display: grid; grid-template-columns: repeat(3, max-content); gap: 56px; }
-.footer-col h5 { font-family: var(--font-b); font-size: var(--text-xs); color: var(--ink-3); font-weight: 600; margin-bottom: var(--space-md); }
+.footer-col .footer-col-title { font-family: var(--font-b); font-size: var(--text-xs); color: var(--ink-3); font-weight: 600; margin-bottom: var(--space-md); }
 .footer-col a { display: block; padding: var(--space-2xs) 0; font-size: 15px; color: var(--ink-2); transition: color .2s; }
 .footer-col a:hover { color: var(--ink); }
 @media (max-width: 400px) { .footer-cols { grid-template-columns: 1fr !important; } }
@@ -1268,7 +1269,7 @@ footer { padding: 0 0 var(--space-xl); }
   --ink: var(--color-accent-ink); --ink-2: var(--color-accent-ink); --ink-3: var(--color-accent-ink);
   --line-2: var(--color-accent-ink);
 }
-.footer-band .footer-col h5 { opacity: 0.72; }
+.footer-band .footer-col .footer-col-title { opacity: 0.72; }
 .footer-band .footer-col a { color: var(--color-accent-ink); }
 .footer-band .btn-primary { background: var(--color-accent-ink); color: var(--color-ink); }
 .footer-band .btn-ghost { color: var(--color-accent-ink); border-color: var(--color-accent-ink); }

@@ -112,7 +112,7 @@ async function main() {
       // (son decorativos y no deben quedar en el HTML estático).
       await page.evaluate(() => {
         document
-          .querySelectorAll('.cursor-dot, .cursor-ring, [data-prerender-strip]')
+          .querySelectorAll('.cursor-dot, .cursor-ring, [data-prerender-strip], body > .mobile-menu')
           .forEach((el) => el.remove())
       })
 

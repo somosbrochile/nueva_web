@@ -31,10 +31,11 @@ export function FadeUp({ children, className = "", as = "div" }) {
 }
 
 /* Word-by-word headline reveal with mask */
-export function RevealHeadline({ lines }) {
+export function RevealHeadline({ lines, srPrefix }) {
   // La entrada del titular es una animación CSS (.reveal-line > span): corre sin JS.
   return (
     <h1>
+      {srPrefix && <span className="sr-only">{srPrefix}</span>}
       {lines.map((line, li) => (
         <span key={li} className="reveal-line">
           <span className="reveal-line-inner" style={{ "--d": `${li * 90}ms` }}>{line}</span>
@@ -81,7 +82,7 @@ export function Nav({ active }) {
   ];
 
   const menuEl = (
-    <div className={"mobile-menu" + (menuOpen ? " is-open" : "")} aria-hidden={!menuOpen}>
+    <div className={"mobile-menu" + (menuOpen ? " is-open" : "")} aria-hidden={!menuOpen} inert={!menuOpen ? true : undefined}>
       <nav className="mobile-menu-links">
         {links.map(([label, href], i) => (
           <a
@@ -176,21 +177,21 @@ export function Footer() {
             </div>
           </FadeUp>
           <div className="footer-cols">
-            <div className="footer-col"><h5>Estudio</h5>
+            <div className="footer-col"><p className="footer-col-title">Estudio</p>
               <a href="/nosotros">Nosotros</a>
               <a href="/servicios">Servicios</a>
               <a href="/portfolio">Portfolio</a>
               <a href="/blog">Blog</a>
               <a href="/contacto">Contacto</a>
             </div>
-            <div className="footer-col"><h5>Servicios</h5>
+            <div className="footer-col"><p className="footer-col-title">Servicios</p>
               <a href="/servicios">Creación de contenido</a>
               <a href="/servicios">Marca personal</a>
               <a href="/servicios">Diseño web</a>
               <a href="/servicios">Branding</a>
               <a href="/servicios">Logos</a>
             </div>
-            <div className="footer-col"><h5>Síguenos</h5>
+            <div className="footer-col"><p className="footer-col-title">Síguenos</p>
               <a href="https://www.instagram.com/somos_bro/" target="_blank" rel="noreferrer">Instagram ↗</a>
               <a href="https://www.tiktok.com/@somos.bro" target="_blank" rel="noreferrer">TikTok ↗</a>
               <a href="https://www.linkedin.com/company/somos-bro" target="_blank" rel="noreferrer">LinkedIn ↗</a>
@@ -384,7 +385,8 @@ export function WordTicker({ words, label }) {
       onMouseEnter={() => (paused.current = true)} onMouseLeave={() => (paused.current = false)}
       onFocus={() => (paused.current = true)} onBlur={() => (paused.current = false)}>
       {live ? (
-        <span className="stat-num ticker" aria-label={words.join(", ")}>
+        <span className="stat-num ticker">
+          <span className="sr-only">{words.join(", ")}</span>
           <span className={"ticker-track" + (snap ? " is-snap" : "")} style={{"--i": idx}} aria-hidden="true">
             {loop.map((w, i) => <span key={i} className="ticker-word">{w}</span>)}
           </span>
