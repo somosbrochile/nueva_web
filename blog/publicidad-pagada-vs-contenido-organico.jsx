@@ -10,9 +10,9 @@ const meta = {
   dateLabel: '31 de agosto, 2026',
   readTime: '8 min',
   // Portada: pon aqui la ruta de la foto y su alt, ej:
-  // heroImage: '/assets/blog/ads-vs-organico-empresas-chile.jpg',
+  // heroImage: '/assets/blog/ads-vs-organico-empresas-chile.webp',
   // heroAlt: 'Publicidad pagada vs contenido organico para empresas en Chile',
-  heroImage: '/assets/blog/publicidad-pagada-vs-contenido-organico-chile.jpg',
+  heroImage: '/assets/blog/publicidad-pagada-vs-contenido-organico-chile.webp',
   heroAlt: 'Publicidad pagada vs contenido orgánico para empresas en Chile — Somos Bro',
 };
 

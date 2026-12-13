@@ -10,9 +10,9 @@ const meta = {
   dateLabel: '31 de agosto, 2026',
   readTime: '7 min',
   // Portada: pon aqui la ruta de la foto y su alt, ej:
-  // heroImage: '/assets/galeria/Modelo-sesion-fotos-somos-bro.jpg',
+  // heroImage: '/assets/galeria/Modelo-sesion-fotos-somos-bro.webp',
   // heroAlt: 'Branding para empresas en Santiago, Chile - Somos Bro',
-  heroImage: '/assets/blog/branding-para-empresas-santiago.jpg',
+  heroImage: '/assets/blog/branding-para-empresas-santiago.webp',
   heroAlt: 'Branding para empresas en Santiago, Chile — identidad de marca por Somos Bro',
 };
 

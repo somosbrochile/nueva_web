@@ -112,7 +112,7 @@ export function Nav({ active }) {
       <header className="nav-wrapper">
         <div className={"nav-island" + (scrolled ? " is-scrolled" : "")}>
           <a href="/" className="nav-logo" aria-label="Somos Bro · home">
-            <img src="/assets/logo-somosbro-white.png" alt="Somos Bro" style={{height:30,width:"auto"}} />
+            <img src="/assets/logo-somosbro-white.webp" alt="Somos Bro" width="59" height="30" style={{height:30,width:"auto"}} />
           </a>
 
           {/* Links desktop */}

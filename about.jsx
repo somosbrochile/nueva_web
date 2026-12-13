@@ -43,14 +43,14 @@ function ValueCard({ t, d, tone, i }) {
    opuestos con el scroll. Decorativo; quieto sin JS o con reduced-motion.
 ---------------------------------------------------------------- */
 const COL_A = [
-  "assets/galeria/aerocopter-servicios-helicoptero-chile.jpg",
-  "assets/galeria/Parafernalia-joyas-anillos-plata-artesanales.jpg",
-  "assets/galeria/chris-bannister-tio-wom.jpg",
+  "assets/galeria/aerocopter-servicios-helicoptero-chile.webp",
+  "assets/galeria/Parafernalia-joyas-anillos-plata-artesanales.webp",
+  "assets/galeria/chris-bannister-tio-wom.webp",
 ];
 const COL_B = [
-  "assets/galeria/Doctor-claudio-rojas-ginecologo-antofagasta.jpg",
-  "assets/galeria/Modelo-sesion-fotos-somos-bro.jpg",
-  "assets/galeria/maquiyogui.paula.albornoz-creacion-contenido-santiago.jpg",
+  "assets/galeria/Doctor-claudio-rojas-ginecologo-antofagasta.webp",
+  "assets/galeria/Modelo-sesion-fotos-somos-bro.webp",
+  "assets/galeria/maquiyogui.paula.albornoz-creacion-contenido-santiago.webp",
 ];
 
 function PhotoColumns() {

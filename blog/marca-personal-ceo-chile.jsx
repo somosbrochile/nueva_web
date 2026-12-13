@@ -9,7 +9,7 @@ const meta = {
   dateISO: '2026-11-27',
   dateLabel: '27 de noviembre, 2026',
   readTime: '8 min',
-  heroImage: '/assets/blog/marca-personal-ceo-chile-somos-bro.jpg',
+  heroImage: '/assets/blog/marca-personal-ceo-chile-somos-bro.webp',
   heroAlt: 'CEO con marca personal en Chile — fotografía editorial por Somos Bro Santiago',
   ctaTitle: '¿Eres CEO o director y aún no tienes presencia digital?',
   ctaText: 'En Somos Bro trabajamos con líderes en Chile para construir su autoridad digital desde cero. Estrategia, contenido y posicionamiento. Conversemos sin compromiso.',

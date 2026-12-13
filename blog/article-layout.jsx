@@ -19,7 +19,7 @@ import '../styles.css'
      heroAlt: 'texto alternativo con keyword'. Si heroImage queda vacío
      ('') no se muestra nada — el artículo queda limpio.
    - Fotos dentro del texto: usa el componente <Figure> en el cuerpo:
-        <Figure src="/assets/galeria/foto.jpg" alt="descripcion con keyword"
+        <Figure src="/assets/galeria/foto.webp" alt="descripcion con keyword"
                 caption="Pie de foto opcional" />
    ------------------------------------------------------------------ */
 

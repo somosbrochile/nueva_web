@@ -147,10 +147,10 @@ function PlaceholderCard({ p }) {
       <div className="work-thumb" style={p.image ? {} : {background: p.color}}>
         {p.image
           ? <picture>
-              {/* copia liviana (900px JPG); el PNG original queda como respaldo y para el schema */}
-              <source srcSet={p.image.replace(/\.png$/, ".jpg")} type="image/jpeg" />
+              {/* WebP 1400px; respaldo JPG 900px. El PNG original no se descarga */}
+              <source srcSet={p.image.replace(/\.png$/, ".webp")} type="image/webp" />
               <img
-                src={p.image}
+                src={p.image.replace(/\.png$/, ".jpg")}
                 alt={p.brand}
                 loading="lazy"
                 decoding="async"

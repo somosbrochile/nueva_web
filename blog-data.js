@@ -10,7 +10,7 @@ export const articles = [
     category: "Marca Personal",
     date: "2026-11-27",
     readTime: "8 min",
-    image: "/assets/blog/marca-personal-ceo-chile-somos-bro.jpg"
+    image: "/assets/blog/marca-personal-ceo-chile-somos-bro.webp"
   },
   {
     slug: "como-aparecer-en-google-maps-chile",
@@ -19,7 +19,7 @@ export const articles = [
     category: "SEO",
     date: "2026-10-27",
     readTime: "7 min",
-    image: "/assets/blog/aparecer-en-google-maps-santiago.jpg"
+    image: "/assets/blog/aparecer-en-google-maps-santiago.webp"
   },
   {
     slug: "por-que-mi-pagina-web-no-aparece-en-google",
@@ -28,7 +28,7 @@ export const articles = [
     category: "SEO",
     date: "2026-10-27",
     readTime: "7 min",
-    image: "/assets/blog/pagina-web-no-aparece-en-google-chile.jpg"
+    image: "/assets/blog/pagina-web-no-aparece-en-google-chile.webp"
   },
   {
     slug: "cuanto-cuesta-una-pagina-web-chile",
@@ -37,7 +37,7 @@ export const articles = [
     category: "Diseño Web",
     date: "2026-10-06",
     readTime: "8 min",
-    image: "/assets/blog/cuanto-cuesta-pagina-web-chile.jpg"
+    image: "/assets/blog/cuanto-cuesta-pagina-web-chile.webp"
   },
   {
     slug: "como-cotizar-una-pagina-web",
@@ -46,7 +46,7 @@ export const articles = [
     category: "Diseño Web",
     date: "2026-10-06",
     readTime: "7 min",
-    image: "/assets/blog/como-cotizar-pagina-web-chile.jpg"
+    image: "/assets/blog/como-cotizar-pagina-web-chile.webp"
   },
   {
     slug: "publicidad-pagada-vs-contenido-organico",
@@ -55,7 +55,7 @@ export const articles = [
     category: "Marketing Digital",
     date: "2026-08-31",
     readTime: "8 min",
-    image: "/assets/blog/publicidad-pagada-vs-contenido-organico-chile.jpg"
+    image: "/assets/blog/publicidad-pagada-vs-contenido-organico-chile.webp"
   },
   {
     slug: "por-que-tu-empresa-necesita-branding",
@@ -64,7 +64,7 @@ export const articles = [
     category: "Branding",
     date: "2026-08-31",
     readTime: "7 min",
-    image: "/assets/blog/branding-para-empresas-santiago.jpg"
+    image: "/assets/blog/branding-para-empresas-santiago.webp"
   }
 ];
 

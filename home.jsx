@@ -192,12 +192,12 @@ function AboutSection() {
    GALERÍA MASONRY — "Nuestro trabajo"
 ---------------------------------------------------------------- */
 const GALERIA = [
-  { src: "assets/galeria/Doctor-claudio-rojas-ginecologo-antofagasta.jpg",          client: "Dr. Claudio Rojas" },
-  { src: "assets/galeria/chris-bannister-tio-wom.jpg",                              client: "Chris Bannister · WOM" },
-  { src: "assets/galeria/aerocopter-servicios-helicoptero-chile.jpg",               client: "Aerocopter" },
-  { src: "assets/galeria/Modelo-sesion-fotos-somos-bro.jpg",                        client: "Sesión Somos Bro" },
-  { src: "assets/galeria/Parafernalia-joyas-anillos-plata-artesanales.jpg",         client: "Parafernalia Joyas" },
-  { src: "assets/galeria/maquiyogui.paula.albornoz-creacion-contenido-santiago.jpg",client: "Paula Albornoz · Maquiyogui" },
+  { src: "assets/galeria/Doctor-claudio-rojas-ginecologo-antofagasta.webp",          client: "Dr. Claudio Rojas" },
+  { src: "assets/galeria/chris-bannister-tio-wom.webp",                              client: "Chris Bannister · WOM" },
+  { src: "assets/galeria/aerocopter-servicios-helicoptero-chile.webp",               client: "Aerocopter" },
+  { src: "assets/galeria/Modelo-sesion-fotos-somos-bro.webp",                        client: "Sesión Somos Bro" },
+  { src: "assets/galeria/Parafernalia-joyas-anillos-plata-artesanales.webp",         client: "Parafernalia Joyas" },
+  { src: "assets/galeria/maquiyogui.paula.albornoz-creacion-contenido-santiago.webp",client: "Paula Albornoz · Maquiyogui" },
 ];
 
 function GaleriaSection() {
@@ -356,8 +356,8 @@ function GridPortfolio() {
               <a href="/portfolio" className="portfolio-card" style={{"--scroll-dur":"8s"}}>
                 <div className="portfolio-card-thumb">
                   <picture>
-                    <source srcSet={p.img.replace(/\.png$/, ".jpg")} type="image/jpeg" />
-                    <img src={p.img} alt={p.brand} loading="lazy" decoding="async" className="portfolio-card-scroll-img" />
+                    <source srcSet={p.img.replace(/\.png$/, ".webp")} type="image/webp" />
+                    <img src={p.img.replace(/\.png$/, ".jpg")} alt={p.brand} loading="lazy" decoding="async" className="portfolio-card-scroll-img" />
                   </picture>
                 </div>
                 <div className="portfolio-card-overlay">

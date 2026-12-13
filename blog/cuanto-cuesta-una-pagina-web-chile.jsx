@@ -10,9 +10,9 @@ const meta = {
   dateLabel: '6 de octubre, 2026',
   readTime: '8 min',
   // Portada: sube la foto a public/assets/blog/ y descomenta:
-  // heroImage: '/assets/blog/cuanto-cuesta-pagina-web-chile.jpg',
+  // heroImage: '/assets/blog/cuanto-cuesta-pagina-web-chile.webp',
   // heroAlt: 'Cuánto cuesta una página web en Chile — Somos Bro',
-  heroImage: '/assets/blog/cuanto-cuesta-pagina-web-chile.jpg',
+  heroImage: '/assets/blog/cuanto-cuesta-pagina-web-chile.webp',
   heroAlt: 'Diseñador web en una oficina de Santiago con vista a la cordillera revisando tres propuestas de sitio web, cuánto cuesta una página web en Chile',
   ctaTitle: '¿Quieres una cotización clara, sin letra chica?',
   ctaText: 'Te decimos qué necesita tu sitio, cuánto cuesta y qué pagas aparte. Diseño web para pymes y empresas en Santiago y todo Chile.',

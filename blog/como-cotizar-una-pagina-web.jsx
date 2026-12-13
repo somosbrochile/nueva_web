@@ -10,9 +10,9 @@ const meta = {
   dateLabel: '6 de octubre, 2026',
   readTime: '7 min',
   // Portada: sube la foto a public/assets/blog/ y descomenta:
-  // heroImage: '/assets/blog/como-cotizar-pagina-web-chile.jpg',
+  // heroImage: '/assets/blog/como-cotizar-pagina-web-chile.webp',
   // heroAlt: 'Cómo cotizar una página web en Chile — Somos Bro',
-  heroImage: '/assets/blog/como-cotizar-pagina-web-chile.jpg',
+  heroImage: '/assets/blog/como-cotizar-pagina-web-chile.webp',
   heroAlt: 'Dueña de una pyme en Chile comparando la cotización de su página web con el diseño del sitio en su notebook',
   ctaTitle: '¿Estás cotizando tu sitio web?',
   ctaText: 'Haznos estas mismas 10 preguntas. Te respondemos todo por escrito, con el dominio y el hosting a tu nombre desde el día uno.',
