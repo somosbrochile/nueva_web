@@ -13,7 +13,6 @@
 /* Hallmark · waive 83 · /portfolio is a gallery of the studio's own client work · the pictures are the proof */
 /* Hallmark · waive 3 · div.video-grid is a grid of real YouTube thumbnails, no icons · it is the work, not feature tiles */
 /* Hallmark · waive 39b · a.wa-btn carries a two-line label (action and response time) · the contact card is a link with a subtitle, not a button row */
-@import url("https://api.fontshare.com/v2/css?f[]=clash-display@600&f[]=switzer@400,500,600&display=swap");
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -1269,7 +1268,7 @@ footer { padding: 0 0 var(--space-xl); }
   --ink: var(--color-accent-ink); --ink-2: var(--color-accent-ink); --ink-3: var(--color-accent-ink);
   --line-2: var(--color-accent-ink);
 }
-.footer-band .footer-col .footer-col-title { opacity: 0.72; }
+.footer-band .footer-col .footer-col-title { opacity: 1; }
 .footer-band .footer-col a { color: var(--color-accent-ink); }
 .footer-band .btn-primary { background: var(--color-accent-ink); color: var(--color-ink); }
 .footer-band .btn-ghost { color: var(--color-accent-ink); border-color: var(--color-accent-ink); }
@@ -1290,7 +1289,7 @@ footer { padding: 0 0 var(--space-xl); }
     }
   }
 }
-@keyframes headIn { from { opacity: 0.4; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+@keyframes headIn { from { translate: 0 16px; } to { translate: 0 0; } }
 
 /* ----- stats: counters and a word ticker ----- */
 .ticker { display: block; height: 1.3em; margin-block: -0.11em; overflow: hidden; font-size: clamp(32px, 3vw, 52px); }

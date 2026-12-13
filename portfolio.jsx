@@ -177,12 +177,12 @@ function PlaceholderCard({ p }) {
    Quieto sin JS / reduced-motion.
 ---------------------------------------------------------------- */
 const COLLAGE = [
-  { img: "assets/trabajos/miniatura-14.jpg", kind: "video", depth: 0.5 },
-  { img: "assets/trabajos/trabajo-11.jpg",   kind: "photo", depth: 1.1 },
-  { img: "assets/trabajos/trabajo-6.jpg",    kind: "photo", depth: 1.5 },
-  { img: "assets/trabajos/miniatura-13.jpg", kind: "video", depth: 0.8 },
-  { img: "assets/trabajos/trabajo-5.jpg",    kind: "photo", depth: 1.8 },
-  { img: "assets/trabajos/trabajo-2.jpg",    kind: "photo", depth: 1.25 },
+  { img: "assets/trabajos/miniatura-14.webp", kind: "video", depth: 0.5 },
+  { img: "assets/trabajos/trabajo-11.webp",   kind: "photo", depth: 1.1 },
+  { img: "assets/trabajos/trabajo-6.webp",    kind: "photo", depth: 1.5 },
+  { img: "assets/trabajos/miniatura-13.webp", kind: "video", depth: 0.8 },
+  { img: "assets/trabajos/trabajo-5.webp",    kind: "photo", depth: 1.8 },
+  { img: "assets/trabajos/trabajo-2.webp",    kind: "photo", depth: 1.25 },
 ];
 
 function WorkCollage() {
@@ -262,6 +262,7 @@ function Portfolio() {
   return (
     <PageTransition>
       <Nav active="/portfolio" />
+      <main id="contenido">
       <header className="page-head portfolio-head">
         <div className="container" style={{position:"relative",zIndex:1}}>
           <div className="portfolio-head-grid">
@@ -326,6 +327,7 @@ function Portfolio() {
         </section>
       )}
 
+      </main>
       <Footer />
       <CustomCursor />
     </PageTransition>

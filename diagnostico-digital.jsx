@@ -120,6 +120,7 @@ function Diagnostico() {
   return (
     <PageTransition>
       <Nav active="/servicios" />
+      <main id="contenido">
 
       {/* HERO */}
       <header className="page-head dx-head">
@@ -274,6 +275,7 @@ function Diagnostico() {
         </div>
       </section>
 
+      </main>
       <Footer />
       <CustomCursor />
     </PageTransition>

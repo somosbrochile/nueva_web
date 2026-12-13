@@ -92,6 +92,7 @@ function Services() {
   return (
     <PageTransition>
       <Nav active="/servicios" />
+      <main id="contenido">
       <header className="page-head">
         <div className="container">
           <div className="services-head-split">
@@ -145,6 +146,7 @@ function Services() {
         </div>
       </section>
 
+      </main>
       <Footer />
       <CustomCursor />
     </PageTransition>

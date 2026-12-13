@@ -23,12 +23,12 @@ const INSTAGRAM_TOKEN = ""; // 👈 pega tu token aquí
    Sin JS queda la posición inicial; con reduced-motion no gira.
 ---------------------------------------------------------------- */
 const WHEEL_SHOTS = [
-  "assets/trabajos/trabajo-12.jpg",
-  "assets/trabajos/trabajo-4.jpg",
-  "assets/trabajos/trabajo-13.jpg",
-  "assets/trabajos/trabajo-1.jpg",
-  "assets/trabajos/trabajo-8.jpg",
-  "assets/trabajos/trabajo-9.jpg",
+  "assets/trabajos/trabajo-12.webp",
+  "assets/trabajos/trabajo-4.webp",
+  "assets/trabajos/trabajo-13.webp",
+  "assets/trabajos/trabajo-1.webp",
+  "assets/trabajos/trabajo-8.webp",
+  "assets/trabajos/trabajo-9.webp",
 ];
 
 function wheelStyle(i, spin, n) {
@@ -572,6 +572,7 @@ function Home() {
   return (
     <PageTransition>
       <Nav active="/" />
+      <main id="contenido">
 
       {/* HERO */}
       <section className="hero">
@@ -705,6 +706,7 @@ function Home() {
         </div>
       </section>
 
+      </main>
       <Footer />
       <CustomCursor />
     </PageTransition>

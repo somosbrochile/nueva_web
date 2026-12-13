@@ -133,6 +133,7 @@ function RedesSociales() {
   return (
     <PageTransition>
       <Nav active="/servicios" />
+      <main id="contenido">
 
       {/* HERO */}
       <header className="page-head dx-head">
@@ -313,6 +314,7 @@ function RedesSociales() {
         </div>
       </section>
 
+      </main>
       <Footer />
       <CustomCursor />
     </PageTransition>

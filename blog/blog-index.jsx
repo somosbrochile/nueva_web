@@ -59,6 +59,7 @@ function BlogIndex() {
     <PageTransition>
       <CustomCursor />
       <Nav active="/blog" />
+      <main id="contenido">
 
       <header className="page-head">
         <div className="container">
@@ -172,6 +173,7 @@ function BlogIndex() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </PageTransition>
   );

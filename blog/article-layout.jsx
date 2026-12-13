@@ -141,6 +141,7 @@ export function Article({ meta, children }) {
     <PageTransition>
       <CustomCursor />
       <Nav active="/blog" />
+      <main id="contenido">
 
       <article>
         {/* HEADER */}
@@ -214,6 +215,7 @@ export function Article({ meta, children }) {
         </div>
       </article>
 
+      </main>
       <Footer />
     </PageTransition>
   );

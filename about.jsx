@@ -99,6 +99,7 @@ function About() {
   return (
     <PageTransition>
       <Nav active="/nosotros" />
+      <main id="contenido">
       <header className="page-head about-head">
         <div className="container">
           <div className="about-head-grid">
@@ -148,6 +149,7 @@ function About() {
         </div>
       </section>
 
+      </main>
       <Footer />
       <CustomCursor />
     </PageTransition>

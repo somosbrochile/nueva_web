@@ -87,6 +87,7 @@ function Contact() {
   return (
     <PageTransition>
       <Nav active="/contacto" />
+      <main id="contenido">
       <header className="page-head">
         <div className="container">
           <FadeUp delay={0.05}><h1 style={{marginTop:24,maxWidth:"14ch"}}>Tu proyecto empieza <span className="hl">aquí.</span></h1></FadeUp>
@@ -138,6 +139,7 @@ function Contact() {
         </div>
       </section>
 
+      </main>
       <Footer />
       <CustomCursor />
     </PageTransition>
